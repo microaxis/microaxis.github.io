@@ -205,7 +205,7 @@ footer img{height:22px}
   <div class="pcmini">
     <figure data-g="pc" data-v="pathcheck-varovani"><img lang="cs" src="img/pc-pathcheck-varovani-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-varovani-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Rychloposuv do materiálu: nástroj svítí červeně, seznam varování vpravo</figcaption><figcaption lang="en">Rapid into material: the tool lights up red, warnings on the right</figcaption></figure>
     <figure data-g="pc" data-v="pathcheck-mereni"><img lang="cs" src="img/pc-pathcheck-mereni-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-mereni-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Měření z programu: závit M4×0,7 a rozteč děr 30 mm</figcaption><figcaption lang="en">Measuring from the program: M4×0.7 thread and 30 mm hole spacing</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-zavit"><img lang="cs" src="img/pc-pathcheck-zavit-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-zavit-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Díry po závitování se symbolickými závity, barvy podle nástrojů</figcaption><figcaption lang="en">Tapped holes with symbolic threads, colours by tool</figcaption></figure>
+    <figure data-g="pc" data-v="pathcheck-kontroly"><img lang="cs" src="img/pc-pathcheck-kontroly-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-kontroly-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Kontroly kolizí stopky a držáku, bezpečné vzdálenosti</figcaption><figcaption lang="en">Shank and holder collision checks, safety clearances</figcaption></figure>
   </div>
 </div></section>
 
@@ -272,7 +272,8 @@ const src=(z,v)=>`img/${z}-${v}-${jaz}.webp`, pop=x=>jaz==='cs'?x[1]:x[2];
 function kresli(){
   document.querySelectorAll('[data-zar]').forEach(b=>b.classList.toggle('on',b.dataset.zar===zar));
   g.className='gal'+(zar==='tel'?' tel':'');
-  g.innerHTML=P[zar].map((x,k)=>`<figure data-i="${k}"><img src="${src(zar,x[0])}" alt="${pop(x)}" loading="lazy" width="${zar==='pc'?1600:780}" height="${zar==='pc'?(x[0].startsWith('pathcheck')?900:1000):1690}"><figcaption>${pop(x)}</figcaption></figure>`).join('');
+  const jinde=zar==='pc'?new Set([...document.querySelectorAll('.pcmini figure')].map(f=>f.dataset.v).concat(['pathcheck-zavit'])):new Set();   // co je vidět o kus výš (a skoro stejný záběr) se v mřížce neopakuje, v prohlížení po kliknutí zůstává
+  g.innerHTML=P[zar].map((x,k)=>jinde.has(x[0])?'':`<figure data-i="${k}"><img src="${src(zar,x[0])}" alt="${pop(x)}" loading="lazy" width="${zar==='pc'?1600:780}" height="${zar==='pc'?(x[0].startsWith('pathcheck')?900:1000):1690}"><figcaption>${pop(x)}</figcaption></figure>`).join('');
 }
 function ukaz(z,k){ akt={z,L:P[z]}; i=(k+akt.L.length)%akt.L.length; lbi.src=src(z,akt.L[i][0]); lbi.alt=pop(akt.L[i]); lbp.textContent=pop(akt.L[i]); lb.classList.add('on'); }
 function zavri(){ lb.classList.remove('on'); }
