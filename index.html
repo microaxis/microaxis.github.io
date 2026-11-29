@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MicroAxis · shop-floor calculations and PathCheck</title>
-<meta name="description" content="MicroAxis: shop-floor calculations for CNC machining and PathCheck, Heidenhain NC program checking. Android and Windows. · Dílenské výpočty pro CNC obrábění a kontrola NC programů Heidenhain.">
+<meta name="description" content="MicroAxis: shop-floor calculations for CNC machining and PathCheck, NC program checking for Heidenhain and ISO (Fanuc, Haas) with a free online demo. Android and Windows. · Dílenské výpočty pro CNC obrábění a kontrola NC programů Heidenhain a ISO (Fanuc, Haas).">
 <meta property="og:title" content="MicroAxis · shop-floor calculations and PathCheck">
 <meta property="og:description" content="Spindle power, speeds, threads, tolerances, materials and NC program checking. Android and Windows.">
 <meta property="og:image" content="https://microaxis.github.io/img/og.png">
@@ -42,6 +42,14 @@ html[lang=cs] [lang=en], html[lang=en] [lang=cs]{display:none!important}
 .btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.brzy{opacity:.55;cursor:default;pointer-events:none}
 .plat{margin-top:16px;font-size:14px;color:var(--muted)}
+.demolink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;text-decoration:none}
+.demolink svg{width:22px;height:22px;padding:5px;border-radius:50%;background:var(--acc);color:#fff;box-sizing:border-box;flex:none}
+.demolink:hover span{text-decoration:underline}
+.pcdemo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 14px}
+.pcdemo .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+.pcdemo .btn:hover{background:var(--acc2)}
+.pcdemo .btn svg{width:18px;height:18px}
+.pcdemo small{color:#9aa3ae;font-size:13.5px;max-width:300px}
 .mock{position:relative;min-height:420px}
 .mock .pcw{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.18),0 0 0 1px rgba(15,23,42,.06)}
 .mock .pcw img{display:block;width:100%}
@@ -130,6 +138,7 @@ footer img{height:22px}
   <nav>
     <a href="#funkce"><span lang="cs">Funkce</span><span lang="en">Features</span></a>
     <a href="#pathcheck">PathCheck</a>
+    <a href="demo/" data-demo><span lang="cs">Vyzkoušet</span><span lang="en">Try it</span></a>
     <a href="#ukazky"><span lang="cs">Ukázky</span><span lang="en">Screenshots</span></a>
     <a href="#stahnout"><span lang="cs">Stáhnout</span><span lang="en">Download</span></a>
   </nav>
@@ -140,8 +149,8 @@ footer img{height:22px}
   <div>
     <h1 lang="cs">Dílenské výpočty <em>a kontrola NC programů</em> v jedné aplikaci</h1>
     <h1 lang="en">Shop-floor calculations <em>and NC program checking</em> in one app</h1>
-    <p class="lead" lang="cs">Řezné podmínky, výkon na vřetenu, závity, tolerance, materiály a PathCheck pro programy Heidenhain. V telefonu u stroje i na PC v kanceláři.</p>
-    <p class="lead" lang="en">Cutting data, spindle power, threads, tolerances, materials and PathCheck for Heidenhain programs. On your phone at the machine and on your PC in the office.</p>
+    <p class="lead" lang="cs">Řezné podmínky, výkon na vřetenu, závity, tolerance, materiály a PathCheck pro programy Heidenhain a ISO (Fanuc, Haas). V telefonu u stroje i na PC v kanceláři.</p>
+    <p class="lead" lang="en">Cutting data, spindle power, threads, tolerances, materials and PathCheck for Heidenhain and ISO (Fanuc, Haas) programs. On your phone at the machine and on your PC in the office.</p>
     <div class="btns">
       <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8l2.6 2.5-11 6.3 8.4-8.8zm0-2.6L7 1.9l11 6.3-2.6 2.5zm4 .4l2.4 1.4c.8.4.8 1.6 0 2l-2.4 1.4L16.6 12l2.8-1z"/></svg><span><small lang="cs">Stáhnout na</small><small lang="en">Get it on</small>Google Play</span></a>
       <a class="btn sec" href="https://apps.microsoft.com/detail/9NHB3R9JZXDP"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg><span><small lang="cs">Stáhnout z</small><small lang="en">Get it from</small>Microsoft Store</span></a>
@@ -149,6 +158,7 @@ footer img{height:22px}
     </div>
     <div class="plat" lang="cs">Android a Windows, brzy i iPhone · česky a anglicky</div>
     <div class="plat" lang="en">Android and Windows, iPhone coming soon · Czech and English</div>
+    <a class="demolink" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušej PathCheck v prohlížeči, bez instalace</span><span lang="en">Try PathCheck in your browser, no install</span></a>
   </div>
   <div class="mock">
     <div class="pcw"><img lang="cs" src="img/pc-home-cs.webp" alt="MicroAxis na PC" width="1440" height="900"><img lang="en" src="img/pc-home-en.webp" alt="MicroAxis on PC" width="1440" height="900"></div>
@@ -180,32 +190,36 @@ footer img{height:22px}
       <p class="kick">PathCheck</p>
       <h2 lang="cs">Zkontroluj NC program dřív, než ho pustíš na stroj</h2>
       <h2 lang="en">Check your NC program before it hits the machine</h2>
-      <p class="sub" lang="cs">PathCheck načte program Heidenhain (Klartext), nasimuluje úběr materiálu a ukáže, kde hrozí problém.</p>
-      <p class="sub" lang="en">PathCheck loads a Heidenhain (Klartext) program, simulates material removal and shows where trouble is.</p>
+      <p class="sub" lang="cs">PathCheck načte program Heidenhain (Klartext) nebo ISO (Fanuc, Haas), nasimuluje úběr materiálu a ukáže, kde hrozí problém.</p>
+      <p class="sub" lang="en">PathCheck loads a Heidenhain (Klartext) or ISO (Fanuc, Haas) program, simulates material removal and shows where trouble is.</p>
       <ul lang="cs">
-        <li><i></i><span><b>Simulace úběru</b> z BLK FORM nebo STL polotovaru, i naklopené roviny 3+2 (PLANE)</span></li>
-        <li><i></i><span><b>Kolize</b> stopky a držáku, rychloposuvy do materiálu i těsně nad ním</span></li>
-        <li><i></i><span><b>Výkon a moment vřetena</b> na každém řádku a čas cyklu</span></li>
+        <li><i></i><span><b>Simulace úběru</b> z BLK FORM nebo STL polotovaru, 3+2 (PLANE) i souvislé 5osé obrábění (M128), cykly vrtání, závitů, kapes a ploch</span></li>
+        <li><i></i><span><b>Kolize</b> stopky a držáku, rychloposuvy do materiálu i těsně nad ním, řez se stojícím vřetenem</span></li>
+        <li><i></i><span><b>Export z NX</b> doplňkem: program, polotovar, hotový díl, upínky i stroj s kinematikou, kolize stroje a výměna nástroje</span></li>
+        <li><i></i><span><b>Výkon a moment vřetena</b> na každém řádku, čas cyklu se zrychlením os, tolerancí dráhy (cyklus 32) i brzdami otočných os</span></li>
         <li><i></i><span><b>Měření z programu</b>: průměr díry, závit, rozteč děr a rádius z kódu</span></li>
         <li><i></i><span><b>Přehrávání</b>, které u problému samo zpomalí; klik na varování ukáže místo</span></li>
         <li><i></i><span><b>Rychlý výpočet</b> na grafické kartě nebo na všech jádrech procesoru</span></li>
       </ul>
       <ul lang="en">
-        <li><i></i><span><b>Material removal</b> from BLK FORM or an STL stock, including 3+2 tilted planes (PLANE)</span></li>
-        <li><i></i><span><b>Collisions</b> of shank and holder, rapids into or just above the material</span></li>
-        <li><i></i><span><b>Spindle power and torque</b> on every line, cycle time</span></li>
+        <li><i></i><span><b>Material removal</b> from BLK FORM or an STL stock, 3+2 (PLANE) and simultaneous 5-axis (M128), drilling, thread, pocket and face cycles</span></li>
+        <li><i></i><span><b>Collisions</b> of shank and holder, rapids into or just above the material, cutting with a stopped spindle</span></li>
+        <li><i></i><span><b>NX export</b> add-on: program, stock, finished part, fixtures and the machine with kinematics, machine collisions and tool change</span></li>
+        <li><i></i><span><b>Spindle power and torque</b> on every line, cycle time with axis acceleration, path tolerance (cycle 32) and rotary axis clamping</span></li>
         <li><i></i><span><b>Measuring from the program</b>: hole diameter, thread, hole spacing and radius from the code</span></li>
         <li><i></i><span><b>Playback</b> that slows down at problems; click a warning to see the spot</span></li>
         <li><i></i><span><b>Fast</b> on the graphics card or on all processor cores</span></li>
       </ul>
+      <div class="pcdemo"><a class="btn" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušet v prohlížeči</span><span lang="en">Try it in your browser</span></a>
+        <small lang="cs">Ukázka s vestavěnými programy, běží přímo v prohlížeči.</small><small lang="en">A demo with built-in programs that runs right in your browser.</small></div>
       <span class="pro" lang="cs">Součást MicroAxis Pro</span><span class="pro" lang="en">Part of MicroAxis Pro</span>
     </div>
     <div class="pcimg"><img src="img/pathcheck-anim.webp" alt="PathCheck: simulace úběru oběžného kola / impeller material removal" width="960" height="588"></div>
   </div>
   <div class="pcmini">
-    <figure data-g="pc" data-v="pathcheck-varovani"><img lang="cs" src="img/pc-pathcheck-varovani-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-varovani-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Rychloposuv do materiálu: nástroj svítí červeně, seznam varování vpravo</figcaption><figcaption lang="en">Rapid into material: the tool lights up red, warnings on the right</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-mereni"><img lang="cs" src="img/pc-pathcheck-mereni-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-mereni-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Měření z programu: závit M4×0,7 a rozteč děr 30 mm</figcaption><figcaption lang="en">Measuring from the program: M4×0.7 thread and 30 mm hole spacing</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-kontroly"><img lang="cs" src="img/pc-pathcheck-kontroly-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-kontroly-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Kontroly kolizí stopky a držáku, bezpečné vzdálenosti</figcaption><figcaption lang="en">Shank and holder collision checks, safety clearances</figcaption></figure>
+    <figure data-g="pc" data-v="pathcheck-upinky"><img lang="cs" src="img/pc-pathcheck-upinky-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-upinky-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Export z NX: polotovar, hotový díl, svěrák a nástroje v držácích</figcaption><figcaption lang="en">NX export: stock, finished part, vice and tools in holders</figcaption></figure>
+    <figure data-g="pc" data-v="pathcheck-varovani2"><img lang="cs" src="img/pc-pathcheck-varovani2-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-varovani2-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Kolize stopky s materiálem: klik na varování ukáže místo</figcaption><figcaption lang="en">Shank collision with the material: click a warning to see the spot</figcaption></figure>
+    <figure data-g="pc" data-v="pathcheck-cam"><img lang="cs" src="img/pc-pathcheck-cam-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-cam-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Program z CAMu: tři frézy, časy a výkon po nástrojích</figcaption><figcaption lang="en">A CAM program: three mills, times and power per tool</figcaption></figure>
   </div>
 </div></section>
 
@@ -249,8 +263,8 @@ footer img{height:22px}
 (()=>{
 const H=document.documentElement;
 let jaz='en'; try{ jaz=localStorage.getItem('jaz')||'en'; }catch(e){}   // výchozí angličtina, čeština přepínačem (volba se pamatuje)
-function nastavJaz(l){ jaz=l; H.lang=l; document.title=l==='cs'?'MicroAxis · dílenské výpočty a PathCheck':'MicroAxis · shop-floor calculations and PathCheck'; document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); try{ localStorage.setItem('jaz',l); }catch(e){} kresli(); }
-const P={pc:[['pathcheck-prehled','PathCheck: 5osá simulace oběžného kola, výkon vřetena na časové ose','PathCheck: 5-axis impeller simulation, spindle power on the timeline'],
+function nastavJaz(l){ jaz=l; H.lang=l; document.querySelectorAll('[data-demo]').forEach(a=>a.setAttribute('href','demo/?lang='+l)); document.title=l==='cs'?'MicroAxis · dílenské výpočty a PathCheck':'MicroAxis · shop-floor calculations and PathCheck'; document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); try{ localStorage.setItem('jaz',l); }catch(e){} kresli(); }
+const P={pc:[['pathcheck-upinky','PathCheck: export z NX se svěrákem a nástroji v držácích','PathCheck: NX export with a vice and tools in holders'],['pathcheck-varovani2','PathCheck: kolize stopky a seznam varování','PathCheck: shank collision and the warning list'],['pathcheck-cam','PathCheck: program z CAMu, nástroje s časy a výkonem','PathCheck: a CAM program, tools with times and power'],['pathcheck-prehled','PathCheck: 5osá simulace oběžného kola, výkon vřetena na časové ose','PathCheck: 5-axis impeller simulation, spindle power on the timeline'],
   ['pathcheck-varovani','PathCheck: varování a rychloposuv do materiálu','PathCheck: warnings and a rapid into material'],
   ['pathcheck-mereni','PathCheck: měření z programu','PathCheck: measuring from the program'],
   ['pathcheck-nastroje','PathCheck: nástroje programu s časy a výkonem','PathCheck: program tools with times and power'],
