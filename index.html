@@ -1,310 +1,797 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MicroAxis · shop-floor calculations and PathCheck</title>
-<meta name="description" content="MicroAxis: shop-floor calculations for CNC machining and PathCheck, NC program checking for Heidenhain and ISO (Fanuc, Haas) with a free online demo. Android and Windows. · Dílenské výpočty pro CNC obrábění a kontrola NC programů Heidenhain a ISO (Fanuc, Haas).">
-<meta property="og:title" content="MicroAxis · shop-floor calculations and PathCheck">
-<meta property="og:description" content="Spindle power, speeds, threads, tolerances, materials and NC program checking. Android and Windows.">
-<meta property="og:image" content="https://microaxis.github.io/img/og.png">
-<link rel="icon" href="logo.png">
-<style>
-:root{--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--acc:#2563EB;--acc2:#1D4ED8;--soft:#F8FAFC;--bg:#fff;--pc:#111418}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--acc)}
-img{max-width:100%;height:auto}
-.w{max-width:1160px;margin:0 auto;padding:0 20px}
-/* jazyk: obsah je dvakrát, zobrazí se podle html[lang] */
-html[lang=cs] [lang=en], html[lang=en] [lang=cs]{display:none!important}
-/* horní lišta */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;gap:20px;height:64px}
-.top .logo img{height:30px;display:block}
-.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
-.top nav a{color:var(--ink);text-decoration:none;font-weight:500}
-.top nav a:hover{color:var(--acc)}
-.jaz{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
-.jaz button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
-.jaz button.on{background:var(--acc);color:#fff}
-/* hero */
-.hero{background:linear-gradient(180deg,#EFF6FF 0%,#fff 100%);overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
-.hero h1{font-size:50px;line-height:1.06;letter-spacing:-.025em;margin:0 0 18px}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:520px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2}
-.btn small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
-.btn svg{width:22px;height:22px;flex:none}
-.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.brzy{opacity:.55;cursor:default;pointer-events:none}
-.plat{margin-top:16px;font-size:14px;color:var(--muted)}
-.demolink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;text-decoration:none}
-.demolink svg{width:22px;height:22px;padding:5px;border-radius:50%;background:var(--acc);color:#fff;box-sizing:border-box;flex:none}
-.demolink:hover span{text-decoration:underline}
-.pcdemo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 14px}
-.pcdemo .btn{background:var(--acc);border-color:var(--acc);color:#fff}
-.pcdemo .btn:hover{background:var(--acc2)}
-.pcdemo .btn svg{width:18px;height:18px}
-.pcdemo small{color:#9aa3ae;font-size:13.5px;max-width:300px}
-.mock{position:relative;min-height:420px}
-.mock .pcw{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.18),0 0 0 1px rgba(15,23,42,.06)}
-.mock .pcw img{display:block;width:100%}
-.mock .tel{position:absolute;right:-6px;bottom:-34px;width:31%;border-radius:30px;padding:7px;background:#0B0F17;box-shadow:0 24px 50px rgba(15,23,42,.35)}
-.mock .tel img{display:block;width:100%;border-radius:24px}
-/* sekce */
-section{padding:84px 0}
-.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
-h2{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
-.sub{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 36px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#DBEAFE;color:var(--acc);margin-bottom:14px}
-.card i svg{width:22px;height:22px}
-.card b{display:block;font-size:16.5px;margin-bottom:4px}
-.card span{display:block;font-size:14.5px;color:var(--muted);line-height:1.5}
-/* PathCheck */
-.pcsec{background:radial-gradient(90% 70% at 85% 0%,#1F2937 0%,#111418 55%,#0B0D10 100%);color:#E5E7EB}
-.pcsec .kick{color:#93C5FD}
-.pcsec h2{color:#fff}
-.pcsec .sub{color:#9CA3AF}
-.pcgrid{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:center}
-.pcl ul{list-style:none;padding:0;margin:0 0 26px}
-.pcl li{display:flex;gap:12px;margin:0 0 13px;font-size:16px;line-height:1.45}
-.pcl li i{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,.16);display:grid;place-items:center;margin-top:1px}
-.pcl li i::after{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E}
-.pcl li b{color:#fff;font-weight:600}
-.pro{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#BFDBFE;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.3);padding:6px 12px;border-radius:999px}
-.pcimg{border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
-.pcimg img{display:block;width:100%}
-.pcmini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.pcmini figure{margin:0;cursor:zoom-in}
-.pcmini img{display:block;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
-.pcmini figcaption{font-size:14px;color:#9CA3AF;margin-top:8px;line-height:1.4}
-/* galerie (lightbox z původního webu) */
-.gal-ovl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.gal-ovl button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.gal-ovl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.gal.tel{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.gal figure{margin:0;cursor:zoom-in}
-.gal img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
-.gal figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
-.lb{position:fixed;inset:0;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:48px 56px}
-.lb.on{display:flex}
-.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.lb p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#e2e8f0;margin:0;font-size:15px}
-.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
-.lb .x{top:10px;right:10px}.lb .pr{left:8px;top:50%;transform:translateY(-50%)}.lb .dl{right:8px;top:50%;transform:translateY(-50%)}
-/* stažení */
-.dl-box{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:linear-gradient(135deg,#3B82F6 0%,#2563EB 45%,#1D4ED8 100%);color:#fff;border-radius:24px;padding:44px 48px}
-.dl-box h2{color:#fff}
-.dl-box p{color:#DBEAFE;margin:0 0 24px;font-size:17px}
-.dl-box .btn{background:#fff;color:var(--ink)}
-.qr{background:#fff;border-radius:16px;padding:14px;text-align:center;color:var(--ink);font-size:13px;font-weight:600}
-.qr img{display:block;width:150px;height:150px;margin:0 auto 8px}
-.qr{justify-self:center;width:max-content}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--muted)}
-footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-footer img{height:22px}
-@media (max-width:960px){
-  .hero .w,.pcgrid{grid-template-columns:1fr}
-  .hero h1{font-size:40px}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .mock{min-height:0;margin:0 20px 30px 0}
-  .dl-box{grid-template-columns:1fr;padding:32px 26px}
-  .qr{justify-self:start}
-  .top nav{display:none}
-  .jaz{margin-left:auto}
-}
-@media (max-width:560px){
-  .cards{grid-template-columns:1fr}
-  .qr{display:none}   /* v telefonu QR nemá smysl, už jsi na něm */
-  .pcmini{grid-template-columns:1fr}
-  .gal,.gal.tel{grid-template-columns:1fr 1fr;gap:12px}
-  .gal figcaption{font-size:12.5px}
-  h2{font-size:30px}
-  section{padding:60px 0}
-  .lb{padding:52px 8px 40px}.lb .pr,.lb .dl{top:auto;bottom:6px;transform:none}
-}
+<script>/* MicroAxis: ukázka PathChecku na webu (web-demo.mjs, verze 0.36.0) */
+window.MX_DEMO=true;
+document.documentElement.classList.add('mxdemo-kryt');   /* do otevření PathChecku zakrývá plochu MicroAxis (pod úvodní obrazovkou, nad oknem aplikace); sundá ho 0465-pathcheck-demo.js */
+(function(){ var q=new URLSearchParams(location.search), l=(q.get('lang')||'').toLowerCase(); if(l!=='cs'&&l!=='en') l=/^(cs|sk)/i.test(navigator.language||'')?'cs':'en';
+  try{ localStorage.setItem('rp.v2', JSON.stringify({lang:l, view:'home', jazykVybran:true, verzeVidena:'0.36.0', pruvodce:{hotovo:true, projito:true}})); }catch(e){}
+  try{ document.documentElement.lang=l; }catch(e){}
+  var zak=/(^|\.)(googleapis\.com|firebaseio\.com|firebasedatabase\.app|firebaseapp\.com|google-analytics\.com|googletagmanager\.com)$/i;
+  var host=function(u){ try{ return new URL(String(u&&u.url||u), location.href).hostname; }catch(e){ return ''; } };
+  var f0=window.fetch; if(f0) window.fetch=function(u){ if(zak.test(host(u))) return Promise.reject(new TypeError('MicroAxis demo: offline')); return f0.apply(this,arguments); };
+  var ES=window.EventSource; if(ES){ var E2=function(u,c){ if(zak.test(host(u))) throw new Error('MicroAxis demo: offline'); return new ES(u,c); }; E2.prototype=ES.prototype; window.EventSource=E2; }
+  var xo=XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open=function(m,u){ if(zak.test(host(u))) throw new Error('MicroAxis demo: offline'); return xo.apply(this,arguments); };
+})();
+</script>
+<style>html.mxdemo-kryt::after{content:'';position:fixed;inset:0;z-index:199;background:#16181c}</style>
+<meta name="description" content="PathCheck online demo: NC program check with material removal simulation, collisions, spindle load and cycle time. Part of the MicroAxis app for Android and Windows.">
+<meta property="og:title" content="PathCheck: try it in your browser">
+<meta property="og:description" content="NC program check with material removal simulation, collisions, spindle load and cycle time. Part of MicroAxis.">
+<meta property="og:image" content="../img/og.png">
+<script>if(window!==top){ try{ if(!window.__TAURI__ && parent.__TAURI__) window.__TAURI__=parent.__TAURI__; }catch(_){} }   /* polovina obrazovky: Tauri od hlavního okna */</script>
+<!-- Nápis MicroAxis je vektor (tvary písmen z písma Goldman převedené na křivky): Copyright 2018 The Goldman Project Authors (https://github.com/magictype/goldman). Licence: SIL Open Font License 1.1, https://openfontlicense.org — vloženo jako podmnožina, text licence je i v metadatech písma. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233B82F6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231D4ED8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22url%28%23f%29%22%2F%3E%3Cg%20transform%3D%22translate%282%202%29%20scale%28.9%29%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M8%2031%20V11%20L20%2024%20L32%2011%20V31%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23BFDBFE%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%20d%3D%22M32%2031%20H8%22%20stroke-dasharray%3D%222.2%203.2%22%2F%3E%3Ccircle%20fill%3D%22%23BFDBFE%22%20cx%3D%228%22%20cy%3D%2231%22%20r%3D%223.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* iPhone a iPad: bez zoomu při klepnutí do pole a při otočení, bez oddálení pod šířku okna (aplikace, ne web) */
+/* Android aplikace: okraje systému z minulého spuštění hned (aplikace je pak pošle znovu, MainActivity.kt) */ try{ if(/Android/.test(navigator.userAgent)){ var _ok=JSON.parse(localStorage.getItem('microaxis-okraje')||'null'); if(_ok&&_ok.length===4){ var _d=document.documentElement; ['--sat','--sab','--sal','--sar'].forEach(function(k,i){ _d.style.setProperty(k,(+_ok[i]||0)+'px'); }); } } }catch(e){}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){ document.documentElement.classList.add('ios'); var _vp=document.querySelector('meta[name=viewport]'), _vpZ='width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover'; if(_vp){ _vp.setAttribute('content',_vpZ); /* zoom dvěma prsty povolený; jen při psaní do pole se dočasně zakáže, jinak iOS při klepnutí do malého pole sám přiblíží */ var _pole=function(a){ return !!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable); }; /* i editor poznámek (contenteditable): dřív se při psaní do poznámky obraz přiblížil a zůstal */ document.addEventListener('focusin',function(e){ if(_pole(e.target)) _vp.setAttribute('content',_vpZ+', maximum-scale=1'); }); document.addEventListener('focusout',function(){ setTimeout(function(){ if(!_pole(document.activeElement)){ _vp.setAttribute('content',_vpZ+', maximum-scale=1'); setTimeout(function(){ _vp.setAttribute('content',_vpZ); },80); } },300); }); /* po zavření klávesnice měřítko zpět na 1 (WebKit ho jinak nechá přiblížené) */ } }
+/* Android s velkou „velikostí zobrazení“: okno užší než 360 px rozhraní nepobere (lišty se překrývají). Stránka se pak kreslí na šířku 360 px a zmenší se do okna. */
+if(/Android/.test(navigator.userAgent)){ var _sw=Math.min(screen.width||9999, window.innerWidth||9999), _vpA=document.querySelector('meta[name=viewport]'); if(_vpA && _sw>200 && _sw<360) _vpA.setAttribute('content','width=360, viewport-fit=cover'); }</script>
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1216" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>PathCheck demo | MicroAxis</title>
+
+
+<script>try{ var _d=JSON.parse(localStorage.getItem('rp.v2')||'null'), _r=_d&&_d.themeVolba?_d.theme:'light'; var _t=_r==='dark'||(_r==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-theme',_t?'dark':'light'); }catch(_){}</script>
+<style id="kriticke">/* úvodní obrazovka se kreslí hned — nečeká na app.css (ten je až za ní v těle stránky) */
+html,body{margin:0;background:#F3F5F7} html[data-theme="dark"],html[data-theme="dark"] body{background:#16191E}
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F3F5F7;font-family:system-ui,sans-serif;transition:opacity .28s ease}
+html[data-theme="dark"] #splash{background:#16191E}
+#splash.tichy>*{display:none}
+#splash .spnapis{width:280px;max-width:80vw;height:auto;display:block}
+.mxi{fill:#0F172A} .mxa{fill:#2563EB} .mxs{stroke:#2563EB} html[data-theme="dark"] .mxi{fill:#ECEFF3} html[data-theme="dark"] .mxa{fill:#6C9BFF} html[data-theme="dark"] .mxs{stroke:#6C9BFF}
+.spdots{display:flex;gap:6px} .spdots i{width:6px;height:6px;border-radius:50%;background:var(--tool,#2563EB);opacity:.25;animation:spd 1s infinite ease-in-out}
+.spdots i:nth-child(2){animation-delay:.15s} .spdots i:nth-child(3){animation-delay:.3s}
+@keyframes spd{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){ .spdots i{animation:none;opacity:.6} }
 </style>
 </head>
 <body>
-<div class="top"><div class="w">
-  <a class="logo" href="#"><img src="microaxis-napis.svg" alt="MicroAxis"></a>
-  <nav>
-    <a href="#funkce"><span lang="cs">Funkce</span><span lang="en">Features</span></a>
-    <a href="#pathcheck">PathCheck</a>
-    <a href="demo/" data-demo><span lang="cs">Vyzkoušet</span><span lang="en">Try it</span></a>
-    <a href="#ukazky"><span lang="cs">Ukázky</span><span lang="en">Screenshots</span></a>
-    <a href="#stahnout"><span lang="cs">Stáhnout</span><span lang="en">Download</span></a>
-  </nav>
-  <div class="jaz" role="group" aria-label="Jazyk · Language"><button type="button" data-l="cs">CZ</button><button type="button" data-l="en">EN</button></div>
-</div></div>
+<div id="splash" aria-hidden="true"><svg viewBox="-4.0 -81.3 617.8 127.3" class="spnapis" aria-hidden="true" focusable="false"><path class="mxi" d="M9.0 0.0V-50.8L8.0 -58.8H32.2L49.8 -23.8L67.8 -58.8H90.7V0.0H71.6V-33.7H70.5L66.3 -22.9L59.0 -6.0H40.8L33.2 -22.9L29.1 -33.7H28.1V0.0ZM114.8 -49.1Q104.7 -49.1 104.7 -57.7Q104.7 -62.5 107.2 -64.3Q109.8 -66.2 114.8 -66.2Q120.1 -66.2 122.6 -64.3Q125.0 -62.5 125.0 -57.7Q125.0 -49.1 114.8 -49.1ZM105.6 0.0V-44.8H123.8V0.0ZM152.3 0.0Q145.7 0.0 142.1 -1.9Q138.6 -3.8 137.3 -7.2Q136.0 -10.5 136.0 -14.9V-30.0Q136.0 -34.0 137.3 -37.4Q138.7 -40.7 142.2 -42.8Q145.7 -44.8 152.3 -44.8H165.1Q176.6 -44.8 182.0 -43.8Q187.4 -42.8 188.1 -41.8L185.1 -31.2Q183.0 -31.4 177.5 -31.8Q172.0 -32.2 165.4 -32.2H159.3Q156.7 -32.2 155.6 -31.2Q154.5 -30.2 154.5 -28.2V-16.6Q154.5 -14.6 155.5 -13.6Q156.5 -12.6 159.3 -12.6H164.4Q171.8 -12.6 177.2 -13.0Q182.5 -13.3 185.0 -13.6L191.0 -4.1Q191.0 -2.7 186.1 -1.4Q181.1 0.0 171.3 0.0ZM198.0 0.0V-44.8H212.2L216.0 -42.8Q220.6 -45.8 228.2 -45.8Q233.2 -45.8 237.0 -44.8Q240.8 -43.7 243.2 -42.5Q245.5 -41.3 246.1 -40.8L241.1 -27.8Q240.1 -28.5 237.3 -29.7Q234.6 -30.9 230.9 -32.0Q227.2 -33.0 223.1 -33.0H222.0Q219.2 -33.0 217.7 -32.0Q216.2 -31.1 216.2 -27.9V0.0ZM267.4 0.0Q260.8 0.0 257.5 -1.9Q254.2 -3.8 253.1 -7.2Q252.1 -10.5 252.1 -14.9V-30.0Q252.1 -34.2 253.2 -37.6Q254.3 -40.9 257.6 -42.9Q260.8 -44.8 267.4 -44.8H295.2Q301.8 -44.8 305.1 -42.9Q308.3 -40.9 309.4 -37.6Q310.4 -34.2 310.4 -30.0V-14.9Q310.4 -10.5 309.4 -7.2Q308.3 -3.8 305.1 -1.9Q301.8 0.0 295.2 0.0ZM275.4 -12.6H287.3Q292.1 -12.6 292.0 -16.6V-28.2Q292.0 -30.2 290.9 -31.2Q289.9 -32.2 287.3 -32.2H275.5Q272.9 -32.2 271.8 -31.2Q270.7 -30.2 270.7 -28.2V-16.6Q270.6 -12.6 275.4 -12.6Z"/><path class="mxa" transform="translate(20.0 0)" d="M316.2 0.0 345.5 -58.8H371.5L400.7 0.0H379.2L374.3 -10.7H342.7L337.2 0.0ZM348.2 -24.5H368.7L359.0 -45.8H358.0ZM402.5 0.0 404.5 -4.0 421.8 -22.5 402.5 -44.8H423.7L432.9 -32.3H433.9L443.3 -44.8H464.6L463.0 -41.6L444.6 -22.5L464.6 0.0H443.2L433.9 -12.0H432.9L423.7 0.0ZM481.7 -49.1Q471.6 -49.1 471.6 -57.7Q471.6 -62.5 474.2 -64.3Q476.7 -66.2 481.7 -66.2Q487.0 -66.2 489.5 -64.3Q491.9 -62.5 491.9 -57.7Q491.9 -49.1 481.7 -49.1ZM472.5 0.0V-44.8H490.7V0.0ZM515.2 0.0Q508.5 0.0 505.7 -0.7Q502.9 -1.4 502.9 -2.1L506.9 -12.6Q508.1 -12.3 514.0 -12.0Q520.0 -11.6 531.4 -11.6H538.5Q541.0 -11.6 541.7 -12.2Q542.3 -12.7 542.3 -14.1Q542.3 -15.8 541.6 -16.2Q540.8 -16.7 538.5 -16.7H518.2Q510.9 -16.7 506.9 -19.5Q502.9 -22.2 502.9 -29.3V-31.3Q502.9 -35.0 503.9 -38.0Q504.9 -41.1 508.2 -43.0Q511.5 -44.8 518.2 -44.8H547.8Q553.8 -44.8 556.3 -44.1Q558.8 -43.4 558.8 -42.7L557.8 -32.1Q556.2 -32.4 549.8 -32.8Q543.3 -33.1 532.0 -33.1H524.9Q522.4 -33.1 521.8 -32.5Q521.1 -32.0 521.1 -30.7Q521.1 -29.4 521.8 -28.9Q522.4 -28.3 524.9 -28.3H545.6Q553.4 -28.3 557.1 -24.9Q560.8 -21.5 560.8 -15.4V-13.5Q560.8 -9.9 559.9 -6.9Q559.0 -3.8 555.8 -1.9Q552.6 0.0 545.6 0.0Z"/><line x1="324.4" y1="10.0" x2="324.4" y2="-59.3" class="mxs" stroke-width="5.5" stroke-linecap="round" /><path d="M324.4 -75.3 L333.2 -59.3 L315.6 -59.3Z" class="mxa"/><line x1="336.4" y1="10.0" x2="591.8" y2="10.0" class="mxs" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="9.0 7.0"/><path d="M607.8 10.0 L591.8 18.8 L591.8 1.2Z" class="mxa"/><circle cx="324.4" cy="10.0" r="7.5" class="mxa"/><path class="mxa" transform="translate(407.5 40.0)" d="M1.0 0.0H3.2V-6.3C3.2 -7.1 3.1 -8.4 3.1 -9.6C3.6 -8.3 4.0 -7.0 4.2 -6.3L6.6 0.0H8.4L10.7 -6.3C11.0 -7.1 11.4 -8.4 11.9 -9.8C11.8 -8.5 11.8 -7.2 11.8 -6.3V0.0H14.0V-12.4H10.8L8.4 -5.9C8.2 -5.2 7.8 -3.9 7.5 -3.0C7.2 -3.9 6.8 -5.2 6.6 -5.9L4.2 -12.4H1.0ZM18.6 0.0H21.0L22.0 -3.0H26.8L27.8 0.0H30.2L25.8 -12.4H23.0ZM22.6 -4.8 23.2 -6.5C23.6 -7.6 23.9 -8.8 24.4 -10.4C24.9 -8.8 25.2 -7.6 25.6 -6.5L26.2 -4.8ZM40.2 0.2C43.0 0.2 45.1 -1.5 45.5 -4.2H43.3C43.0 -2.7 41.8 -1.8 40.2 -1.8C37.9 -1.8 36.6 -3.5 36.6 -6.2C36.6 -8.8 38.0 -10.6 40.2 -10.6C41.8 -10.6 43.0 -9.7 43.3 -8.1H45.5C45.1 -10.8 43.0 -12.6 40.2 -12.6C36.8 -12.6 34.4 -10.1 34.4 -6.2C34.4 -2.3 36.8 0.2 40.2 0.2ZM50.6 0.0H52.8V-5.4H58.5V0.0H60.7V-12.4H58.5V-7.3H52.8V-12.4H50.6ZM68.5 -12.4H66.3V0.0H68.5ZM74.0 0.0H76.2V-6.2C76.2 -6.8 76.2 -7.8 76.2 -9.2C76.9 -7.9 77.6 -6.8 77.9 -6.2L81.8 0.0H84.2V-12.4H82.0V-5.6C82.0 -5.1 82.0 -4.1 82.1 -3.2C81.6 -4.1 81.0 -5.0 80.7 -5.5L76.4 -12.4H74.0ZM92.0 -12.4H89.8V0.0H92.0ZM97.5 0.0H99.7V-6.2C99.7 -6.8 99.7 -7.8 99.7 -9.2C100.4 -7.9 101.1 -6.8 101.4 -6.2L105.3 0.0H107.7V-12.4H105.5V-5.6C105.5 -5.1 105.5 -4.1 105.6 -3.2C105.1 -4.1 104.5 -5.0 104.2 -5.5L99.9 -12.4H97.5ZM118.6 0.2C121.8 0.2 124.0 -1.9 124.0 -4.9V-6.4H119.0V-4.7H121.9C121.9 -3.0 120.5 -1.8 118.7 -1.8C116.5 -1.8 115.0 -3.5 115.0 -6.2C115.0 -8.9 116.5 -10.6 118.7 -10.6C120.3 -10.6 121.4 -9.7 121.7 -8.3H124.0C123.6 -10.8 121.4 -12.6 118.6 -12.6C115.3 -12.6 112.8 -10.1 112.8 -6.2C112.8 -2.4 115.2 0.2 118.6 0.2ZM142.0 0.2C145.1 0.2 147.4 -1.9 147.4 -4.9V-6.4H142.3V-4.7H145.2C145.2 -3.0 143.8 -1.8 142.0 -1.8C139.8 -1.8 138.4 -3.5 138.4 -6.2C138.4 -8.9 139.8 -10.6 142.0 -10.6C143.6 -10.6 144.7 -9.7 145.0 -8.3H147.3C146.9 -10.8 144.7 -12.6 141.9 -12.6C138.6 -12.6 136.2 -10.1 136.2 -6.2C136.2 -2.4 138.5 0.2 142.0 0.2ZM157.5 0.2C160.5 0.2 162.5 -1.6 162.5 -4.3V-12.4H160.3V-4.4C160.3 -2.9 159.3 -1.7 157.5 -1.7C155.8 -1.7 154.7 -2.9 154.7 -4.4V-12.4H152.5V-4.3C152.5 -1.6 154.5 0.2 157.5 0.2ZM170.2 -12.4H168.0V0.0H170.2ZM179.9 0.0C183.7 0.0 186.0 -2.4 186.0 -6.2C186.0 -10.0 183.7 -12.4 180.0 -12.4H175.8V0.0ZM178.0 -1.9V-10.5H179.9C182.5 -10.5 183.8 -8.9 183.8 -6.2C183.8 -3.5 182.5 -1.9 179.8 -1.9ZM191.1 0.0H199.7V-1.9H193.3V-5.3H199.2V-7.2H193.3V-10.5H199.7V-12.4H191.1Z"/></svg><span class="spdots"><i></i><i></i><i></i></span></div>
+<script>try{if(sessionStorage.getItem('microaxisPoJazyku')||sessionStorage.getItem('microaxisPrvni'))document.getElementById('splash').classList.add('tichy')}catch(e){}</script>
+<link rel="stylesheet" href="app.css">
 
-<header class="hero"><div class="w">
-  <div>
-    <h1 lang="cs">Dílenské výpočty <em>a kontrola NC programů</em> v jedné aplikaci</h1>
-    <h1 lang="en">Shop-floor calculations <em>and NC program checking</em> in one app</h1>
-    <p class="lead" lang="cs">Řezné podmínky, výkon na vřetenu, závity, tolerance, materiály a PathCheck pro programy Heidenhain a ISO (Fanuc, Haas). V telefonu u stroje i na PC v kanceláři.</p>
-    <p class="lead" lang="en">Cutting data, spindle power, threads, tolerances, materials and PathCheck for Heidenhain and ISO (Fanuc, Haas) programs. On your phone at the machine and on your PC in the office.</p>
-    <div class="btns">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8l2.6 2.5-11 6.3 8.4-8.8zm0-2.6L7 1.9l11 6.3-2.6 2.5zm4 .4l2.4 1.4c.8.4.8 1.6 0 2l-2.4 1.4L16.6 12l2.8-1z"/></svg><span><small lang="cs">Stáhnout na</small><small lang="en">Get it on</small>Google Play</span></a>
-      <a class="btn sec" href="https://apps.microsoft.com/detail/9NHB3R9JZXDP"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg><span><small lang="cs">Stáhnout z</small><small lang="en">Get it from</small>Microsoft Store</span></a>
-      <a class="btn sec brzy" aria-disabled="true" title="Připravujeme / Coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.2zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span><small lang="cs">Připravujeme v</small><small lang="en">Coming soon to the</small>App Store</span></a>
-    </div>
-    <div class="plat" lang="cs">Android a Windows, brzy i iPhone · česky a anglicky</div>
-    <div class="plat" lang="en">Android and Windows, iPhone coming soon · Czech and English</div>
-    <a class="demolink" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušej PathCheck v prohlížeči, bez instalace</span><span lang="en">Try PathCheck in your browser, no install</span></a>
+<div class="wrap">
+<header class="top">
+  <div class="topbar">
+  <div class="prep">
+    <button type="button" id="kalkBtn" aria-label="Kalkulačka" title="vědecká kalkulačka">
+      <svg viewBox="0 0 24 24" class="tik"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7.5" x2="16" y2="7.5"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r=".9" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" id="themeBtn" aria-label="Vzhled">◐</button>
+    <button type="button" class="jaz" data-lang="cs" aria-label="Čeština"><svg class="vlajka" viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 L15 10 L0 20 Z" fill="#11457E"/></svg></button>
+    <button type="button" class="jaz" data-lang="en" aria-label="English"><svg class="vlajka" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg></button>
+    <button type="button" id="nastBtn" aria-label="Nastavení" title="Nastavení"><svg viewBox="0 0 24 24" class="tik"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/><circle cx="12" cy="12" r="6.6"/></svg></button>
   </div>
-  <div class="mock">
-    <div class="pcw"><img lang="cs" src="img/pc-home-cs.webp" alt="MicroAxis na PC" width="1440" height="900"><img lang="en" src="img/pc-home-en.webp" alt="MicroAxis on PC" width="1440" height="900"></div>
-    <div class="tel"><img lang="cs" src="img/tel-power-cs.webp" alt="MicroAxis v telefonu" width="780" height="1688"><img lang="en" src="img/tel-power-en.webp" alt="MicroAxis on a phone" width="780" height="1688"></div>
+  <div class="brand">
+    <button id="homeBtn" type="button" aria-label="Domů">Domů</button>
+    <button id="zpetBtn" type="button" hidden>Zpět</button><h1 aria-label="MicroAxis"><svg viewBox="-4.0 -81.3 617.8 103.3" class="mxnapis" aria-hidden="true" focusable="false"><path class="mxi" d="M9.0 0.0V-50.8L8.0 -58.8H32.2L49.8 -23.8L67.8 -58.8H90.7V0.0H71.6V-33.7H70.5L66.3 -22.9L59.0 -6.0H40.8L33.2 -22.9L29.1 -33.7H28.1V0.0ZM114.8 -49.1Q104.7 -49.1 104.7 -57.7Q104.7 -62.5 107.2 -64.3Q109.8 -66.2 114.8 -66.2Q120.1 -66.2 122.6 -64.3Q125.0 -62.5 125.0 -57.7Q125.0 -49.1 114.8 -49.1ZM105.6 0.0V-44.8H123.8V0.0ZM152.3 0.0Q145.7 0.0 142.1 -1.9Q138.6 -3.8 137.3 -7.2Q136.0 -10.5 136.0 -14.9V-30.0Q136.0 -34.0 137.3 -37.4Q138.7 -40.7 142.2 -42.8Q145.7 -44.8 152.3 -44.8H165.1Q176.6 -44.8 182.0 -43.8Q187.4 -42.8 188.1 -41.8L185.1 -31.2Q183.0 -31.4 177.5 -31.8Q172.0 -32.2 165.4 -32.2H159.3Q156.7 -32.2 155.6 -31.2Q154.5 -30.2 154.5 -28.2V-16.6Q154.5 -14.6 155.5 -13.6Q156.5 -12.6 159.3 -12.6H164.4Q171.8 -12.6 177.2 -13.0Q182.5 -13.3 185.0 -13.6L191.0 -4.1Q191.0 -2.7 186.1 -1.4Q181.1 0.0 171.3 0.0ZM198.0 0.0V-44.8H212.2L216.0 -42.8Q220.6 -45.8 228.2 -45.8Q233.2 -45.8 237.0 -44.8Q240.8 -43.7 243.2 -42.5Q245.5 -41.3 246.1 -40.8L241.1 -27.8Q240.1 -28.5 237.3 -29.7Q234.6 -30.9 230.9 -32.0Q227.2 -33.0 223.1 -33.0H222.0Q219.2 -33.0 217.7 -32.0Q216.2 -31.1 216.2 -27.9V0.0ZM267.4 0.0Q260.8 0.0 257.5 -1.9Q254.2 -3.8 253.1 -7.2Q252.1 -10.5 252.1 -14.9V-30.0Q252.1 -34.2 253.2 -37.6Q254.3 -40.9 257.6 -42.9Q260.8 -44.8 267.4 -44.8H295.2Q301.8 -44.8 305.1 -42.9Q308.3 -40.9 309.4 -37.6Q310.4 -34.2 310.4 -30.0V-14.9Q310.4 -10.5 309.4 -7.2Q308.3 -3.8 305.1 -1.9Q301.8 0.0 295.2 0.0ZM275.4 -12.6H287.3Q292.1 -12.6 292.0 -16.6V-28.2Q292.0 -30.2 290.9 -31.2Q289.9 -32.2 287.3 -32.2H275.5Q272.9 -32.2 271.8 -31.2Q270.7 -30.2 270.7 -28.2V-16.6Q270.6 -12.6 275.4 -12.6Z"/><path class="mxa" transform="translate(20.0 0)" d="M316.2 0.0 345.5 -58.8H371.5L400.7 0.0H379.2L374.3 -10.7H342.7L337.2 0.0ZM348.2 -24.5H368.7L359.0 -45.8H358.0ZM402.5 0.0 404.5 -4.0 421.8 -22.5 402.5 -44.8H423.7L432.9 -32.3H433.9L443.3 -44.8H464.6L463.0 -41.6L444.6 -22.5L464.6 0.0H443.2L433.9 -12.0H432.9L423.7 0.0ZM481.7 -49.1Q471.6 -49.1 471.6 -57.7Q471.6 -62.5 474.2 -64.3Q476.7 -66.2 481.7 -66.2Q487.0 -66.2 489.5 -64.3Q491.9 -62.5 491.9 -57.7Q491.9 -49.1 481.7 -49.1ZM472.5 0.0V-44.8H490.7V0.0ZM515.2 0.0Q508.5 0.0 505.7 -0.7Q502.9 -1.4 502.9 -2.1L506.9 -12.6Q508.1 -12.3 514.0 -12.0Q520.0 -11.6 531.4 -11.6H538.5Q541.0 -11.6 541.7 -12.2Q542.3 -12.7 542.3 -14.1Q542.3 -15.8 541.6 -16.2Q540.8 -16.7 538.5 -16.7H518.2Q510.9 -16.7 506.9 -19.5Q502.9 -22.2 502.9 -29.3V-31.3Q502.9 -35.0 503.9 -38.0Q504.9 -41.1 508.2 -43.0Q511.5 -44.8 518.2 -44.8H547.8Q553.8 -44.8 556.3 -44.1Q558.8 -43.4 558.8 -42.7L557.8 -32.1Q556.2 -32.4 549.8 -32.8Q543.3 -33.1 532.0 -33.1H524.9Q522.4 -33.1 521.8 -32.5Q521.1 -32.0 521.1 -30.7Q521.1 -29.4 521.8 -28.9Q522.4 -28.3 524.9 -28.3H545.6Q553.4 -28.3 557.1 -24.9Q560.8 -21.5 560.8 -15.4V-13.5Q560.8 -9.9 559.9 -6.9Q559.0 -3.8 555.8 -1.9Q552.6 0.0 545.6 0.0Z"/><line x1="324.4" y1="10.0" x2="324.4" y2="-59.3" class="mxs" stroke-width="5.5" stroke-linecap="round" /><path d="M324.4 -75.3 L333.2 -59.3 L315.6 -59.3Z" class="mxa"/><line x1="336.4" y1="10.0" x2="591.8" y2="10.0" class="mxs" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="9.0 7.0"/><path d="M607.8 10.0 L591.8 18.8 L591.8 1.2Z" class="mxa"/><circle cx="324.4" cy="10.0" r="7.5" class="mxa"/></svg></h1>
+    <span>dílenské výpočty</span>
   </div>
-</div></header>
+  </div>
+</header>
 
-<section id="funkce"><div class="w">
-  <p class="kick" lang="cs">Co umí</p><p class="kick" lang="en">What it does</p>
-  <h2 lang="cs">Všechno, co u stroje počítáš, na jednom místě</h2>
-  <h2 lang="en">Everything you calculate at the machine, in one place</h2>
-  <p class="sub" lang="cs">Vychází z ověřeného výpočetního sešitu z praxe. Výsledky sedí s referenčními výpočty na desetiny procenta.</p>
-  <p class="sub" lang="en">Built from a proven calculation workbook used in practice. Results match the reference calculations to a fraction of a percent.</p>
-  <div class="cards">
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b lang="cs">Otáčky a posuv</b><b lang="en">Speeds and feeds</b><span lang="cs">Vc, otáčky, posuv na zub i za minutu oběma směry, doporučená řezná rychlost.</span><span lang="en">Vc, spindle speed, feed per tooth and per minute both ways, recommended cutting speed.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b lang="cs">Výkon, moment a síly</b><b lang="en">Power, torque and forces</b><span lang="cs">11 případů frézování, vrtání a soustružení, průběh síly za otáčku.</span><span lang="en">11 milling, drilling and turning cases, force trace per revolution.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></i><b lang="cs">Databáze materiálů</b><b lang="en">Material database</b><span lang="cs">232 materiálů podle ČSN, EN i čísla, tvrdost, pevnost, řezné konstanty.</span><span lang="en">232 materials by standard name and number, hardness, strength, cutting constants.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></i><b lang="cs">Závity a předvrtání</b><b lang="en">Threads and tap drills</b><span lang="cs">616 závitů s průměrem předvrtání a vrtáku pro závitování.</span><span lang="en">616 threads with tap drill sizes.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M8 8v3M12 8v4M16 8v3"/></svg></i><b lang="cs">Tolerance a uložení</b><b lang="en">Tolerances and fits</b><span lang="cs">ISO 286, geometrické tolerance, rozteč otvorů, kužely.</span><span lang="en">ISO 286, geometric tolerances, bolt circles, tapers.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/></svg></i><b lang="cs">Drsnost, tvrdost, povlaky</b><b lang="en">Roughness, hardness, coatings</b><span lang="cs">Drsnost z posuvu a obráceně, převody HV, HB, HRC, Rm, 23 PVD povlaků.</span><span lang="en">Roughness from feed and back, HV/HB/HRC/Rm conversion, 23 PVD coatings.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></i><b lang="cs">Čas a cena</b><b lang="en">Time and cost</b><span lang="cs">Strojní čas, náklady operace a kalkulace ceny dílu.</span><span lang="en">Machining time, operation cost and part price quotes.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6l2 2h8v14H4z"/></svg></i><b lang="cs">Knihovna a dokumenty</b><b lang="en">Library and documents</b><span lang="cs">Nástroje, držáky a sestavy, vlastní dokumenty, projekty a poznámky.</span><span lang="en">Tools, holders and assemblies, your own documents, projects and notes.</span></div>
-  </div>
-</div></section>
+<button id="caseBtn" type="button">
+  <span class="cg" id="caseGroup"></span>
+  <span class="cn" id="caseName"></span>
+  <span class="cx" aria-hidden="true">Změnit</span>
+</button>
 
-<section class="pcsec" id="pathcheck"><div class="w">
-  <div class="pcgrid">
-    <div class="pcl">
-      <p class="kick">PathCheck</p>
-      <h2 lang="cs">Zkontroluj NC program dřív, než ho pustíš na stroj</h2>
-      <h2 lang="en">Check your NC program before it hits the machine</h2>
-      <p class="sub" lang="cs">PathCheck načte program Heidenhain (Klartext) nebo ISO (Fanuc, Haas), nasimuluje úběr materiálu a ukáže, kde hrozí problém.</p>
-      <p class="sub" lang="en">PathCheck loads a Heidenhain (Klartext) or ISO (Fanuc, Haas) program, simulates material removal and shows where trouble is.</p>
-      <ul lang="cs">
-        <li><i></i><span><b>Simulace úběru</b> z BLK FORM nebo STL polotovaru, 3+2 (PLANE) i souvislé 5osé obrábění (M128), cykly vrtání, závitů, kapes a ploch</span></li>
-        <li><i></i><span><b>Kolize</b> stopky a držáku, rychloposuvy do materiálu i těsně nad ním, řez se stojícím vřetenem</span></li>
-        <li><i></i><span><b>Export z NX</b> doplňkem: program, polotovar, hotový díl, upínky i stroj s kinematikou, kolize stroje a výměna nástroje</span></li>
-        <li><i></i><span><b>Výkon a moment vřetena</b> na každém řádku, čas cyklu se zrychlením os, tolerancí dráhy (cyklus 32) i brzdami otočných os</span></li>
-        <li><i></i><span><b>Měření z programu</b>: průměr díry, závit, rozteč děr a rádius z kódu</span></li>
-        <li><i></i><span><b>Přehrávání</b>, které u problému samo zpomalí; klik na varování ukáže místo</span></li>
-        <li><i></i><span><b>Rychlý výpočet</b> na grafické kartě nebo na všech jádrech procesoru</span></li>
-      </ul>
-      <ul lang="en">
-        <li><i></i><span><b>Material removal</b> from BLK FORM or an STL stock, 3+2 (PLANE) and simultaneous 5-axis (M128), drilling, thread, pocket and face cycles</span></li>
-        <li><i></i><span><b>Collisions</b> of shank and holder, rapids into or just above the material, cutting with a stopped spindle</span></li>
-        <li><i></i><span><b>NX export</b> add-on: program, stock, finished part, fixtures and the machine with kinematics, machine collisions and tool change</span></li>
-        <li><i></i><span><b>Spindle power and torque</b> on every line, cycle time with axis acceleration, path tolerance (cycle 32) and rotary axis clamping</span></li>
-        <li><i></i><span><b>Measuring from the program</b>: hole diameter, thread, hole spacing and radius from the code</span></li>
-        <li><i></i><span><b>Playback</b> that slows down at problems; click a warning to see the spot</span></li>
-        <li><i></i><span><b>Fast</b> on the graphics card or on all processor cores</span></li>
-      </ul>
-      <div class="pcdemo"><a class="btn" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušet v prohlížeči</span><span lang="en">Try it in your browser</span></a>
-        <small lang="cs">Ukázka s vestavěnými programy, běží přímo v prohlížeči.</small><small lang="en">A demo with built-in programs that runs right in your browser.</small></div>
-      <span class="pro" lang="cs">Součást MicroAxis Pro</span><span class="pro" lang="en">Part of MicroAxis Pro</span>
-    </div>
-    <div class="pcimg"><img src="img/pathcheck-anim.webp" alt="PathCheck: simulace úběru oběžného kola / impeller material removal" width="960" height="588"></div>
-  </div>
-  <div class="pcmini">
-    <figure data-g="pc" data-v="pathcheck-upinky"><img lang="cs" src="img/pc-pathcheck-upinky-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-upinky-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Export z NX: polotovar, hotový díl, svěrák a nástroje v držácích</figcaption><figcaption lang="en">NX export: stock, finished part, vice and tools in holders</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-varovani2"><img lang="cs" src="img/pc-pathcheck-varovani2-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-varovani2-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Kolize stopky s materiálem: klik na varování ukáže místo</figcaption><figcaption lang="en">Shank collision with the material: click a warning to see the spot</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-cam"><img lang="cs" src="img/pc-pathcheck-cam-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-cam-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Program z CAMu: tři frézy, časy a výkon po nástrojích</figcaption><figcaption lang="en">A CAM program: three mills, times and power per tool</figcaption></figure>
-  </div>
-</div></section>
+<main id="home"></main>
 
-<section id="ukazky"><div class="w">
-  <p class="kick" lang="cs">Ukázky</p><p class="kick" lang="en">Screenshots</p>
-  <h2 lang="cs">Na PC i v telefonu</h2><h2 lang="en">On PC and on your phone</h2>
-  <div class="gal-ovl" role="group">
-    <button type="button" data-zar="pc" class="on"><span lang="cs">Počítač</span><span lang="en">PC</span></button>
-    <button type="button" data-zar="tel"><span lang="cs">Telefon</span><span lang="en">Phone</span></button>
-  </div>
-  <div class="gal" id="gal"></div>
-</div></section>
+<main id="browser"></main>
 
-<section id="stahnout" style="padding-top:20px"><div class="w">
-  <div class="dl-box">
-    <div>
-      <h2 lang="cs">Stáhni si MicroAxis</h2><h2 lang="en">Get MicroAxis</h2>
-      <p lang="cs">Základní výpočty jsou zdarma. MicroAxis Pro je jednorázový nákup v aplikaci a odemkne PathCheck, zálohu na Google Disk a další funkce.</p>
-      <p lang="en">The basic calculations are free. MicroAxis Pro is a one-time in-app purchase that unlocks PathCheck, Google Drive backup and more.</p>
-      <div class="btns">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><span><small lang="cs">Android</small><small lang="en">Android</small>Google Play</span></a>
-        <a class="btn" href="https://apps.microsoft.com/detail/9NHB3R9JZXDP"><span><small>Windows</small>Microsoft Store</span></a>
-        <a class="btn brzy" aria-disabled="true"><span><small lang="cs">iPhone · připravujeme</small><small lang="en">iPhone · coming soon</small>App Store</span></a>
+<main id="speed"></main>
+
+<main id="rough"></main>
+
+<main id="opt"></main>
+
+<main id="hard"></main>
+
+<main id="pov"></main>
+
+<main id="tvrd"></main>
+<main id="nit"></main>
+<main id="vk"></main>
+<main id="vkb"></main>
+
+<main id="fit"></main>
+
+<main id="zav"></main>
+
+<main id="units"></main>
+
+<main id="gdt"></main>
+
+<main id="kor"></main>
+<main id="kuz"></main>
+<main id="kal"></main>
+<main id="trv"></main>
+<main id="mtc"></main>
+<main id="slov"></main>
+<main id="frezy"></main>
+<main id="vrtaky"></main>
+<main id="dalsinast"></main>
+<main id="pera"></main>
+<main id="podl"></main>
+<main id="krit"></main>
+<main id="upin"></main>
+<main id="pmtech"></main>
+<main id="pilana"></main>
+<main id="hpmt"></main>
+
+<main id="bcd"></main>
+
+<main id="tep"></main>
+
+<main id="drz"></main>
+
+<main id="cas"></main>
+
+<main id="osg"></main>
+
+<main id="sroub"></main>
+
+<main id="nakl"></main>
+
+<main id="pruhyb"></main>
+
+<main id="pathcheck"></main>
+
+<main id="knih"></main>
+
+<div class="grid" id="calc">
+  <nav class="rail" id="rail" aria-label="Případy obrábění"></nav>
+  <div class="inputs">
+    <section class="card"><h2>Nástroj</h2><div class="fields" id="fTool"></div></section>
+    <section class="card"><h2>Záběr a řezné podmínky</h2><div class="fields" id="fCut"></div></section>
+    <section class="card"><h2>Materiál</h2><div class="fields" id="fMat"></div></section>
+  </div>
+  <aside class="side">
+    <div class="viz" id="viz"></div>
+    <div class="readout">
+      <div class="primary">
+        <div><div class="v" id="p1">—</div><div class="u" id="u1"></div></div>
+        <div><div class="v" id="p2">—</div><div class="u" id="u2"></div></div>
+        <div><div class="v" id="p3">—</div><div class="u" id="u3"></div></div>
       </div>
+      <div class="tracebox" id="trace"></div>
+      <div class="rows" id="rows"></div>
+      <div id="notes"></div>
     </div>
-    <div class="qr"><img src="qr.svg" alt="QR microaxis.github.io">microaxis.github.io</div>
-  </div>
-</div></section>
+  </aside>
+</div>
 
-<footer><div class="w">
-  <img src="microaxis-napis.svg" alt="MicroAxis">
-  <span>Jiří Sloboda · <a href="mailto:microaxisguide@gmail.com">microaxisguide@gmail.com</a></span>
-  <a href="privacy.html"><span lang="cs">Ochrana osobních údajů</span><span lang="en">Privacy</span></a>
-  <a href="terms.html"><span lang="cs">Podmínky</span><span lang="en">Terms</span></a>
-</div></footer>
+<details class="verify" id="verifyBox">
+  <summary>Ověření výpočtu na referenčních běhech</summary>
+  <div id="verOut"></div>
+</details>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ukázka"><img alt=""><p></p>
-  <button type="button" class="x" aria-label="Zavřít">×</button><button type="button" class="pr" aria-label="Předchozí">‹</button><button type="button" class="dl" aria-label="Další">›</button></div>
+<footer class="foot">
+  <p>Výsledky jsou orientační, slouží k přípravě a kontrole a nenahrazují údaje výrobce nástroje.</p>
+  <p id="footZnacky" class="footznacky" hidden></p>
+  <p id="nativDiag" style="display:none;font-size:11.5px;color:var(--warn);word-break:break-all"></p>
+  <p class="autor">Autor: <b>Jiří Sloboda</b> · <a href="https://cz.linkedin.com/in/ji%C5%99%C3%AD-sloboda-576673357" target="_blank" rel="noopener">LinkedIn ↗</a> · přepočet <b id="perf">—</b> · <span id="verzeApp"></span></p>
+</footer>
 
-<script>
-(()=>{
-const H=document.documentElement;
-let jaz='en'; try{ jaz=localStorage.getItem('jaz')||'en'; }catch(e){}   // výchozí angličtina, čeština přepínačem (volba se pamatuje)
-function nastavJaz(l){ jaz=l; H.lang=l; document.querySelectorAll('[data-demo]').forEach(a=>a.setAttribute('href','demo/?lang='+l)); document.title=l==='cs'?'MicroAxis · dílenské výpočty a PathCheck':'MicroAxis · shop-floor calculations and PathCheck'; document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); try{ localStorage.setItem('jaz',l); }catch(e){} kresli(); }
-const P={pc:[['pathcheck-upinky','PathCheck: export z NX se svěrákem a nástroji v držácích','PathCheck: NX export with a vice and tools in holders'],['pathcheck-varovani2','PathCheck: kolize stopky a seznam varování','PathCheck: shank collision and the warning list'],['pathcheck-cam','PathCheck: program z CAMu, nástroje s časy a výkonem','PathCheck: a CAM program, tools with times and power'],['pathcheck-prehled','PathCheck: 5osá simulace oběžného kola, výkon vřetena na časové ose','PathCheck: 5-axis impeller simulation, spindle power on the timeline'],
-  ['pathcheck-varovani','PathCheck: varování a rychloposuv do materiálu','PathCheck: warnings and a rapid into material'],
-  ['pathcheck-mereni','PathCheck: měření z programu','PathCheck: measuring from the program'],
-  ['pathcheck-nastroje','PathCheck: nástroje programu s časy a výkonem','PathCheck: program tools with times and power'],
-  ['pathcheck-kontroly','PathCheck: nastavení kontrol kolizí','PathCheck: collision check settings'],
-  ['pathcheck-zavit','PathCheck: díry po závitování se symbolickými závity','PathCheck: tapped holes with symbolic threads'],
-  ['power','Výkon, moment a síly na vřetenu, průběh síly za otáčku','Spindle power, torque and forces, force trace per revolution'],
-  ['fit','ISO 286: uložení, úchylky a vůle','ISO 286 fits, deviations and clearance'],
-  ['krit','Kritická hloubka řezu a stabilní kapsy','Critical depth of cut and stability lobes'],
-  ['bcd','Rozteč otvorů a polygon','Bolt circle and polygon'],
-  ['mat','Databáze materiálů (ČSN, EN, kc1.1)','Material database (EN, ČSN, kc1.1)'],
-  ['kal','Kalkulace ceny dílu','Part price quote'],
-  ['pruhyb','Průhyb nástroje','Tool deflection'],
-  ['home','Plocha s nástroji a dokumenty','Home with tools and documents']],
- tel:[['pathcheck-prehled','PathCheck v telefonu','PathCheck on the phone'],['pathcheck-varovani','PathCheck: varování','PathCheck: warnings'],['pathcheck-zavit','PathCheck: symbolické závity','PathCheck: symbolic threads'],
-  ['power','Výkon a síly','Power and forces'],['fit','ISO 286 uložení','ISO 286 fits'],['zav','Závity a předvrtání','Threads and tap drills'],['home','Plocha','Home']]};
-let zar='pc', i=0, akt=P.pc;
-const g=document.getElementById('gal'), lb=document.getElementById('lb'), lbi=lb.querySelector('img'), lbp=lb.querySelector('p');
-const src=(z,v)=>`img/${z}-${v}-${jaz}.webp`, pop=x=>jaz==='cs'?x[1]:x[2];
-function kresli(){
-  document.querySelectorAll('[data-zar]').forEach(b=>b.classList.toggle('on',b.dataset.zar===zar));
-  g.className='gal'+(zar==='tel'?' tel':'');
-  const jinde=zar==='pc'?new Set([...document.querySelectorAll('.pcmini figure')].map(f=>f.dataset.v).concat(['pathcheck-zavit'])):new Set();   // co je vidět o kus výš (a skoro stejný záběr) se v mřížce neopakuje, v prohlížení po kliknutí zůstává
-  g.innerHTML=P[zar].map((x,k)=>jinde.has(x[0])?'':`<figure data-i="${k}"><img src="${src(zar,x[0])}" alt="${pop(x)}" loading="lazy" width="${zar==='pc'?1600:780}" height="${zar==='pc'?(x[0].startsWith('pathcheck')?900:1000):1690}"><figcaption>${pop(x)}</figcaption></figure>`).join('');
-}
-function ukaz(z,k){ akt={z,L:P[z]}; i=(k+akt.L.length)%akt.L.length; lbi.src=src(z,akt.L[i][0]); lbi.alt=pop(akt.L[i]); lbp.textContent=pop(akt.L[i]); lb.classList.add('on'); }
-function zavri(){ lb.classList.remove('on'); }
-document.addEventListener('click',e=>{
-  const l=e.target.closest('[data-l]'); if(l){ nastavJaz(l.dataset.l); return; }
-  const z=e.target.closest('[data-zar]'); if(z){ zar=z.dataset.zar; kresli(); return; }
-  const f=e.target.closest('#gal figure'); if(f){ ukaz(zar,+f.dataset.i); return; }
-  const m=e.target.closest('.pcmini figure'); if(m){ ukaz('pc',P.pc.findIndex(x=>x[0]===m.dataset.v)); return; }
-  if(e.target.closest('.lb .x')||e.target===lb) zavri();
-  if(e.target.closest('.lb .pr')) ukaz(akt.z,i-1);
-  if(e.target.closest('.lb .dl')) ukaz(akt.z,i+1);
-});
-addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') zavri(); if(e.key==='ArrowLeft') ukaz(akt.z,i-1); if(e.key==='ArrowRight') ukaz(akt.z,i+1); });
-let tx=null; lb.addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; },{passive:true});
-lb.addEventListener('touchend',e=>{ if(tx==null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) ukaz(akt.z,i+(d<0?1:-1)); tx=null; });
-nastavJaz(jaz);
-})();
+<div id="sheetBg"></div>
+<div id="sheet" role="dialog" aria-label="Výběr případu">
+  <div class="sheethead"><b>Případ obrábění</b><button id="sheetClose" type="button">Zavřít</button></div>
+  <div class="sheetlist" id="sheetList"></div>
+</div>
+</div>
+<script>window.MICROAXIS_PDFJS='vendor/pdfjs/';</script>
+<script type="text/plain" id="licence-3p">PDF.js 5.6.205 — Copyright Mozilla Foundation — Apache License 2.0
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+
+===== OpenJPEG (dekodér JPEG 2000) =====
+
+/*
+ * The copyright in this software is being made available under the 2-clauses 
+ * BSD License, included below. This software may be subject to other third 
+ * party and contributor rights, including patent rights, and no such rights
+ * are granted under this license.
+ *
+ * Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium
+ * Copyright (c) 2002-2014, Professor Benoit Macq
+ * Copyright (c) 2003-2014, Antonin Descampe
+ * Copyright (c) 2003-2009, Francois-Olivier Devaux
+ * Copyright (c) 2005, Herve Drolon, FreeImage Team
+ * Copyright (c) 2002-2003, Yannick Verschueren
+ * Copyright (c) 2001-2003, David Janssens
+ * Copyright (c) 2011-2012, Centre National d'Etudes Spatiales (CNES), France 
+ * Copyright (c) 2012, CS Systemes d'Information, France
+ *
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS `AS IS'
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
+
+
+Copyright (c) 2024, Mozilla Foundation
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+===== JBIG2 (PDFium) =====
+
+// Copyright 2014 The PDFium Authors
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+                                 Apache License
+                           Version 2.0, January 2004
+                        https://www.apache.org/licenses/
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+   1. Definitions.
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+   END OF TERMS AND CONDITIONS
+   APPENDIX: How to apply the Apache License to your work.
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+   Copyright [yyyy] [name of copyright owner]
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+       https://www.apache.org/licenses/LICENSE-2.0
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+Copyright 2026 Mozilla Foundation
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+===== Písmo Goldman =====
+
+Copyright 2018 The Goldman Project Authors (https://github.com/magictype/goldman)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+----------------------------------------------------------------------
+CodeMirror 5.65.1 (editor kódu PathCheck) · https://codemirror.net/5/
+MIT License
+
+Copyright (C) 2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+================================================================================
+occt-import-js (volitelně, import STEP v PathChecku) — https://github.com/kovacsv/occt-import-js
+Licence: GNU Lesser General Public License v2.1 (LGPL-2.1); obsahuje Open CASCADE Technology (LGPL-2.1 s výjimkou OCCT).
+Knihovna je samostatný soubor (src/vendor/occt), načítá se dynamicky a jde nahradit jinou verzí.
+Plné znění licence: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+------------------------------------------------------------------------
+QR kód (firemní chat: ukázání a vyfocení kódu skupiny)
+------------------------------------------------------------------------
+qrcode-generator (vendor/qr/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, licence MIT.
+https://github.com/kazuhikoarase/qrcode-generator
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above
+copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+jsQR (vendor/qr/jsQR.js), Copyright Cosmo Wolfe, licence Apache License 2.0.
+https://github.com/cozmo/jsQR  ·  https://www.apache.org/licenses/LICENSE-2.0
 </script>
+<script src="app.js"></script>
+
 </body>
 </html>
