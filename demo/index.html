@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>/* MicroAxis: ukázka PathChecku na webu (web-demo.mjs, verze 0.36.0) */
 window.MX_DEMO=true;
+document.documentElement.classList.add('mxdemo-kryt');   /* do otevření PathChecku zakrývá plochu MicroAxis (pod úvodní obrazovkou, nad oknem aplikace); sundá ho 0465-pathcheck-demo.js */
 (function(){ var q=new URLSearchParams(location.search), l=(q.get('lang')||'').toLowerCase(); if(l!=='cs'&&l!=='en') l=/^(cs|sk)/i.test(navigator.language||'')?'cs':'en';
   try{ localStorage.setItem('rp.v2', JSON.stringify({lang:l, view:'home', jazykVybran:true, verzeVidena:'0.36.0', pruvodce:{hotovo:true, projito:true}})); }catch(e){}
   try{ document.documentElement.lang=l; }catch(e){}
@@ -14,6 +15,7 @@ window.MX_DEMO=true;
   var xo=XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open=function(m,u){ if(zak.test(host(u))) throw new Error('MicroAxis demo: offline'); return xo.apply(this,arguments); };
 })();
 </script>
+<style>html.mxdemo-kryt::after{content:'';position:fixed;inset:0;z-index:199;background:#16181c}</style>
 <meta name="description" content="PathCheck online demo: NC program check with material removal simulation, collisions, spindle load and cycle time. Part of the MicroAxis app for Android and Windows.">
 <meta property="og:title" content="PathCheck: try it in your browser">
 <meta property="og:description" content="NC program check with material removal simulation, collisions, spindle load and cycle time. Part of MicroAxis.">

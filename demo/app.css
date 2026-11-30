@@ -4550,6 +4550,15 @@ body:has(#dokv) .zalozky{display:none}   /* otevřený obrázek nebo dokument: b
 .pcbrz>b{font-weight:650;text-align:center}
 .pcbrz input:not([type=checkbox]){font:inherit;font-size:12.5px;padding:4px 6px;border-radius:6px;background:var(--pc-panel2);color:var(--pc-ink);border:1px solid var(--pc-line);min-width:0;width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
 .pcbrz .pcchk{justify-self:center;margin:0}
+.pcmfun-tab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 8px;align-items:center;margin:8px 0 4px;font-size:12.5px;max-width:560px}
+.pcmfun-tab>small{font-size:11px;color:var(--pc-muted);line-height:1.2}
+.pcmfun-tab input{font:inherit;font-size:12.5px;padding:4px 6px;border-radius:6px;background:var(--pc-panel2);color:var(--pc-ink);border:1px solid var(--pc-line);min-width:0;width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.pcmfun-tab .pcmfdel{min-width:28px;min-height:28px;padding:0 6px;justify-content:center}
+.pcmfun{color:var(--mf,#a78bfa);white-space:nowrap}
+.pcmfun>i{width:7px;height:7px;border-radius:50%;background:var(--mf,#a78bfa);display:inline-block}
+.pcmfunsvg{pointer-events:none}
+.pcmkstret{margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--pc-ink);font-size:12.5px;line-height:1.45;max-width:560px}
+.pcmkstret b{color:#f59e0b}
 .pcbrzpred{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:12.5px;margin:6px 0}
 .pcbrzpred>span{color:var(--pc-muted)}
 .pcbrzh{white-space:nowrap}
