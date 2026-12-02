@@ -2,11 +2,11 @@
 <html lang="cs" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>/* MicroAxis: ukázka PathChecku na webu (web-demo.mjs, verze 0.36.0) */
+<script>/* MicroAxis: ukázka PathChecku na webu (web-demo.mjs, verze 0.38.1) */
 window.MX_DEMO=true;
 document.documentElement.classList.add('mxdemo-kryt');   /* do otevření PathChecku zakrývá plochu MicroAxis (pod úvodní obrazovkou, nad oknem aplikace); sundá ho 0465-pathcheck-demo.js */
 (function(){ var q=new URLSearchParams(location.search), l=(q.get('lang')||'').toLowerCase(); if(l!=='cs'&&l!=='en') l=/^(cs|sk)/i.test(navigator.language||'')?'cs':'en';
-  try{ localStorage.setItem('rp.v2', JSON.stringify({lang:l, view:'home', jazykVybran:true, verzeVidena:'0.36.0', pruvodce:{hotovo:true, projito:true}})); }catch(e){}
+  try{ localStorage.setItem('rp.v2', JSON.stringify({lang:l, view:'home', jazykVybran:true, verzeVidena:'0.38.1', pruvodce:{hotovo:true, projito:true}})); }catch(e){}
   try{ document.documentElement.lang=l; }catch(e){}
   var zak=/(^|\.)(googleapis\.com|firebaseio\.com|firebasedatabase\.app|firebaseapp\.com|google-analytics\.com|googletagmanager\.com)$/i;
   var host=function(u){ try{ return new URL(String(u&&u.url||u), location.href).hostname; }catch(e){ return ''; } };
