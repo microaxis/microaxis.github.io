@@ -1306,6 +1306,60 @@ body{padding-bottom:var(--sab);
   background-position:right 16px center,right 11px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .rsel:focus{outline:0;border-color:var(--tool)}
 
+/* §NASTROJE · Svary (#svar) — značka ISO 2553, řez spojem, přehled, příprava hran, koutový svar, metody */
+#svar{display:none;max-width:860px;margin:0 auto}
+body[data-view="svar"] #svar{display:block}
+@media (max-width:560px){ #svar .spout>div{padding-left:4px;padding-right:4px} #svar .spout .v{font-size:18px} }
+.svdva{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:4px 16px 8px}
+@media (max-width:640px){ .svdva{grid-template-columns:1fr} }
+.svfig{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px 10px 6px;background:var(--panel);min-width:0}
+.svfig figcaption{font-size:11.5px;color:var(--faint);letter-spacing:.02em;text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.svfig1{margin:4px 16px 10px;max-width:360px}
+.svznak,.svrez,.svprip,.svkoutsch{display:block;width:100%;height:auto}
+.svrez.maly{max-height:96px}
+.svref{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round}
+.svid{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:6 4;fill:none}
+.svhrot{fill:var(--ink);stroke:none}
+.svsym path{fill:none;stroke:var(--tool);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.svsymf{fill:none;stroke:var(--tool);stroke-width:2;stroke-linejoin:round}
+.svpis{fill:var(--tool);font:700 7px var(--mono,ui-monospace,monospace)}
+.svtv{fill:none;stroke:var(--tool);stroke-width:1.6;stroke-linecap:round}
+.svkt{fill:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.svdopl{fill:none;stroke:var(--ink);stroke-width:1.6}
+.svvlajka{fill:var(--ink)}
+.svmat{fill:var(--line-soft);stroke:var(--faint);stroke-width:1.2;stroke-linejoin:round}
+.svkov{fill:var(--tool-soft);stroke:var(--tool);stroke-width:1.5;stroke-linejoin:round}
+.svarr line{stroke:var(--ink);stroke-width:1.4}
+.svpop{fill:var(--muted);font-size:11px}
+.svcteni{font-size:14px}
+.svkarty{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:6px 16px 4px}
+.svkarta{border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.svkarta p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.svkh{display:flex;align-items:center;gap:10px}
+.svkh span{display:flex;flex-direction:column;min-width:0}
+.svkh b{font-weight:600;font-size:14px}
+.svkh i{font-style:normal;font-size:11.5px;color:var(--faint)}
+.svik{width:44px;height:auto;flex:none}
+.svik .svsym path{stroke-width:2.2}
+.svh3{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 16px 6px}
+.svdoplky{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;padding:0 16px 4px}
+.svdk{display:flex;align-items:center;gap:10px;border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px}
+.svdk div{display:flex;flex-direction:column;font-size:13px}
+.svdk span{color:var(--muted);font-size:12px;line-height:1.4}
+.svprip{max-width:420px;margin:6px auto 2px}
+.svkot{stroke:var(--muted);stroke-width:1}
+.svkt2{fill:var(--ink);font-size:12px;font-style:italic;font-weight:600}
+.svmodra{fill:var(--tool);stroke:var(--tool)}
+text.svmodra{stroke:none}
+.spout .v.svzle{color:#D6463B}
+.svtab td{padding:6px 10px}
+.svtab td.n{font-weight:600;font-variant-numeric:tabular-nums;color:var(--tool);width:56px}
+.svpoly{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;padding:0 16px 4px}
+.svpol{display:flex;align-items:center;gap:10px;border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;font-size:13px}
+.svpol span{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.svpoik{width:36px;height:36px;flex:none}
+.svpoik path{fill:none;stroke:var(--tool);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svjak{display:inline-block;min-width:22px;text-align:center;color:var(--tool);font-weight:700;margin-right:4px}
 /* §NASTROJE · Geometrické tolerance — karty značek (.gkarty) */
 .gkarty{display:flex;flex-direction:column;gap:8px;padding:4px 16px 12px}
 .gkarta{border:1px solid var(--line);border-radius:11px;padding:11px 13px}
@@ -3419,7 +3473,7 @@ body.mobil .pcklav{width:100%;border-left:0;border-top:1px solid var(--pc-line);
 details.pcnas>summary{list-style:none;cursor:pointer;margin-bottom:0;align-items:center;padding:2px 0} details.pcnas>summary::-webkit-details-marker{display:none}
 details.pcnas>summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--pc-muted);border-bottom:2px solid var(--pc-muted);transform:rotate(-45deg);margin:0 2px 0 0;flex:none;transition:transform .15s}
 details.pcnas[open]>summary::before{transform:rotate(45deg)} details.pcnas[open]>summary{margin-bottom:8px}
-.pcnasst{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;color:#111;flex:none} .pcnasst.cerv{background:#f87171} .pcnasst.zlut{background:#facc15}
+.pcnasst{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;color:#111;flex:none} .pcnasst.cerv{background:#f87171} .pcnasst.zlut{background:#facc15} .pcnasst.pczkr{background:none;border:1px solid var(--pc-muted);color:var(--pc-muted);font-weight:600;opacity:.8}
 /* telefon: knihovna, nastavení, programy a kód přes celou obrazovku (ne v malém okně pohledu), lišta nástrojů a časová osa pod nimi */
 @media (max-width:900px){
   #pcKnih,#pcNast,#pcProgy,#pcEdit{position:fixed!important;inset:0!important;z-index:125;padding:var(--sat) var(--sar) var(--sab) var(--sal);background:var(--pc-bg)}
@@ -3988,6 +4042,7 @@ body.mobil .chdrawer{overflow:hidden}
 .proakce{display:flex;align-items:center;gap:12px;margin:18px 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(90deg,var(--tool-soft,#E8EFFE),transparent);border:1px solid var(--line)}
 .proakce span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.proakce small{color:var(--muted);font-size:12.5px}.proakce .mdlx{position:static;flex:none}
 body.mobil .proakce{flex-wrap:wrap;margin-top:12px}body.mobil .proakce span{flex-basis:calc(100% - 40px)}
+.proakce-varovani{background:linear-gradient(90deg,rgba(245,158,11,.18),transparent);border-color:rgba(245,158,11,.55)}
 .proakce{position:relative} body.mobil .proakce{padding-right:40px} body.mobil .proakce .mdlx{position:absolute;top:6px;right:6px}
 body.mobil:has(input:focus,textarea:focus,[contenteditable="true"]:focus) .zalozky{display:none!important}   /* otevřená klávesnice: boční záložky by překrývaly hledání a psaní */
 /* záhlaví: lehce průhledné s rozmazáním obsahu pod ním (jako na webu) */
@@ -4414,6 +4469,7 @@ body.pcknt #pcw details.pcnas{outline:1px dashed rgba(96,165,250,.45);outline-of
 .pcnasup1{display:grid;gap:3px} .pcnasup1 span{font-size:11px;color:var(--pc-muted)}
 .pcnasup1 input{font:inherit;font-size:13px;color:var(--pc-ink);background:var(--pc-bg);border:1px solid var(--pc-line);border-radius:7px;padding:6px 8px;min-width:0;width:100%} .pcnasup1 input:focus{outline:none;border-color:var(--pc-acc)}
 .pcnasup .pcnasf2{margin:0} .pcnasup .pcnasbk{margin:0}
+.pcnaskap input{width:90px!important} .pcnaskap .pcnaskapd{font-size:11px;color:var(--pc-muted)}
 
 /* knihovna otevřená během kontroly nebo načítání: jde zavřít a průběh s Přerušit je nad ní */
 #pcw.pcbusy [data-pc="knihovna-zavri"],#pcw.pcbusy [data-pc="knihovna-zavri"] *{pointer-events:auto!important}
@@ -4603,11 +4659,12 @@ h5.pcnasth{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--pc-line
 .pcvtrm{display:flex;align-items:center;gap:8px} .pcvtrm small{color:var(--pc-muted);font-size:11.5px} .pcvtrh .pclink+.pclink{margin-left:8px}
 .pcvtrz{display:flex;align-items:center;gap:6px;cursor:pointer} .pcvtrz input{margin:0}
 .pcvtks{display:flex;flex-direction:column;gap:3px;margin:8px 0}
-.pcvtk{display:grid;grid-template-columns:36px 26px minmax(40px,56px) minmax(36px,48px) 1fr minmax(52px,64px);gap:5px;align-items:center;padding:3px 6px;border-radius:7px;border:1px solid transparent}
+.pcvtk{display:grid;grid-template-columns:36px 26px minmax(40px,56px) minmax(36px,48px) 32px minmax(48px,1fr);gap:5px;align-items:center;padding:3px 6px;border-radius:7px;border:1px solid transparent}
 .pcvtk input[type=number],.pcvtk select,.pcvtkd input{font:inherit;font-size:12px;padding:3px 5px;border-radius:6px;background:var(--pc-panel);color:var(--pc-ink);border:1px solid var(--pc-line);min-width:0;width:100%}
 .pcvtk input[type=checkbox]{margin:0} .pcvtk.on{border-color:var(--pc-acc);background:rgba(59,130,246,.10)} .pcvtk.vyp .pcvtkn{opacity:.45}
 .pcvtkn{appearance:none;border:1px solid var(--pc-line);background:var(--pc-panel2);color:#ffb347;font:inherit;font-weight:700;font-size:12px;border-radius:6px;padding:2px 0;cursor:pointer} .pcvtk.on .pcvtkn{background:#ffb347;color:#1a1a1a;border-color:#ffb347}
-.pcvtkh{font-size:10.5px;color:var(--pc-muted);padding-top:0;padding-bottom:0} .pcvtkv{font-size:11px;color:var(--pc-muted)}
+.pcvtkh{font-size:10.5px;color:var(--pc-muted);padding-top:0;padding-bottom:0}
+.pcvsm{position:relative;display:block;min-width:0} .pcvsm svg{position:absolute;left:7px;top:50%;width:15px;height:15px;transform:translateY(-50%);pointer-events:none;fill:none;stroke:var(--pc-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .pcvsm svg .pcvsmf{fill:var(--pc-ink);stroke:none} .pcvtk .pcvsm select{color:transparent;cursor:pointer;appearance:none;-webkit-appearance:none;height:100%;min-height:26px} .pcvtk .pcvsm:hover select{border-color:var(--pc-acc)} .pcvtk .pcvsm select option{color:var(--pc-ink);background:var(--pc-panel)} .pcvtkv{font-size:11px;color:var(--pc-muted)}
 .pcvtkd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 8px 8px 30px;font-size:12px} .pcvtkd label{display:flex;align-items:center;gap:5px} .pcvtkd input{width:64px} .pcvtka{display:flex;flex-wrap:wrap;gap:6px;width:100%} .pcvtka .pcbtn{flex:1 1 auto}
 .pcvgiz{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible} .pcvgiz text{font:600 11px system-ui,sans-serif;paint-order:stroke;stroke:rgba(10,12,16,.8);stroke-width:3px}
 .pcvgk{fill:none;stroke-width:2;opacity:.85} .pcvgkh{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:grab} .pcvgo{stroke-width:2} .pcvgd{stroke:#facc15;stroke-width:3} .pcvgb{fill:#facc15;stroke:#1a1a1a;stroke-width:1.5;pointer-events:all;cursor:grab} .pcvgc{fill:#ff8c1a}
@@ -4616,9 +4673,9 @@ h5.pcnasth{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--pc-line
 .pcvmok{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 6px;font-size:12px} .pcvmok>span{color:var(--pc-muted)} .pcvmok label{display:flex;align-items:center;gap:4px;cursor:pointer} .pcvmok input{margin:0}
 .pcvtkh>span:last-child{line-height:1.1;white-space:normal}
 #pcw [data-pc="drzak"].plny{box-shadow:inset 0 -3px 0 currentColor}
-.pcvodachip.neznamo .pcnahbar em{width:35%;transition:none;animation:pcvodabeh 1.3s ease-in-out infinite}
+.pcvodachip.neznamo .pcnahbar em,#pcRziChip.neznamo .pcnahbar em{width:35%;transition:none;animation:pcvodabeh 1.3s ease-in-out infinite}
 @keyframes pcvodabeh{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
-@media (prefers-reduced-motion:reduce){ .pcvodachip.neznamo .pcnahbar em{animation-duration:4s} }
+@media (prefers-reduced-motion:reduce){ .pcvodachip.neznamo .pcnahbar em,#pcRziChip.neznamo .pcnahbar em{animation-duration:4s} }
 
 /* ---------- 0.35.0 PathCheck: záložky pravého panelu jako svislá lišta s ikonami (počítač), seznam operací, přečíslování nástrojů ---------- */
 #pcw .pctabs button svg{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -5066,7 +5123,7 @@ body.mobil #pcw .pctabsel.otev>em{transform:rotate(180deg)}
 .pcmezgiz .pcmgt text{font:500 12px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;stroke:none;fill:#e2e8f0;letter-spacing:.1px}
 .pcmezgiz .pcmgd text{stroke-width:2px;font-weight:500}
 .pcumkh{font-size:12px;font-weight:600;margin:4px 0 6px;color:var(--pc-muted,#94a3b8)}
-.pcumkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 8px}
+.pcumkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 8px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px}   /* 0.41.0 hodně strojů v knihovně: seznam se posouvá uvnitř, oddíl pod ním zůstane dosažitelný */
 .pcumk{appearance:none;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left;padding:6px;border-radius:10px;border:1.5px solid var(--pc-line,#334155);background:var(--pc-bg,#0f172a);color:var(--pc-ink,#e2e8f0);cursor:pointer;font:inherit;min-width:0}
 .pcumk img,.pcumk .pcumkbez{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:7px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:26px;color:#64748b}
 .pcumk b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -5360,7 +5417,7 @@ body>.pcipop b{color:var(--ink)}
   body.mobil #pcw .pctopb{gap:4px}
   body.mobil #pcw .pcleft{margin:0 6px 6px;padding:3px}
   body.mobil #pcw .pcleft .pcbtn{padding:5px 7px}
-  body.mobil #pcw .pcgrip{height:32px;margin-bottom:-15px;align-items:flex-start;padding-top:7px;position:relative;z-index:3} body.mobil #pcw .pcgrip i{width:44px;height:4px}   /* 0.39.0 větší plocha úchytu pro prst (uživatel: „mám problém se prstem trefit“), vzhled stejný: přesah do horního okraje výběru záložky */
+  body.mobil #pcw .pcgrip{height:24px;margin-bottom:-2px;align-items:flex-start;padding-top:7px;position:relative;z-index:3} body.mobil #pcw .pcgrip i{width:44px;height:4px}   /* 0.39.0 větší plocha úchytu pro prst (uživatel: „mám problém se prstem trefit“), vzhled stejný: přesah do horního okraje výběru záložky */
   body.mobil #pcw .pctabs{padding:0 8px 6px}
   body.mobil #pcw .pctabsel{height:36px;font-size:14px;gap:8px}
   body.mobil #pcw .pcbottom{padding:4px 6px 6px;gap:4px}
@@ -5511,7 +5568,7 @@ body:not(.mobil) #pcw .pctabs .pctaboz{display:grid}
 #pcw[data-lzpb="0"] .pcbarvy .pcbn{max-width:0;opacity:0}
 /* 0.38.1 telefon: kompaktnější hlavička panelu (úchyt a výběr záložky), víc místa pro pohled */
 @media (max-width:900px) and (orientation:portrait), (max-width:900px) and (min-height:541px){
-  body.mobil #pcw .pcgrip{height:32px;margin-bottom:-14px;align-items:flex-start;padding-top:7px;position:relative;z-index:3} body.mobil #pcw .pcgrip i{width:44px;height:4px}
+  body.mobil #pcw .pcgrip{height:24px;margin-bottom:-2px;align-items:flex-start;padding-top:7px;position:relative;z-index:3}   /* 0.40.0 úchyt už nezasahuje do výběru záložky pod sebou (uživatel: „ten trigger zasahuje moc do toho tlačítka pod sebou“) */ body.mobil #pcw .pcgrip i{width:44px;height:4px}
   body.mobil #pcw .pctabs{padding:0 8px 6px}
   body.mobil #pcw .pctabsel{height:36px;font-size:14px;gap:8px;border-radius:10px;padding:0 6px 0 10px}
   body.mobil #pcw .pctabsel>svg{width:18px;height:18px}
@@ -6067,3 +6124,158 @@ body.mobil #home .bhero .nedl .hrow.nedr:last-child{border-bottom:0}
 .ulokat input:disabled+span{opacity:.45}
 .ulokprojl{display:flex;flex-direction:column;gap:4px;margin:0 0 4px 26px;padding-left:10px;border-left:2px solid color-mix(in srgb,currentColor 18%,transparent)}
 .ulokproj{font-size:.93em}
+
+/* 0.40.0 hlavička knihovny: „Další“ (import, záloha, základní knihovna…) jen na telefonu, na počítači tlačítka v řadě jako dřív */
+.knvice{display:contents} .knvicebtn{display:none}
+.knvicebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.knvicebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (max-width:640px){
+  .knhl{contain:none;position:relative;z-index:6}   /* karta má contain:content (ořízne nabídku) a karta seznamu pod ní by ji překryla */
+  .knakceZal{flex-wrap:nowrap;position:relative;align-items:stretch}
+  .knakceZal>.nbtn.prim{flex:1;min-width:0;justify-content:center}
+  .knakceZal>.knvicebtn{display:inline-flex;align-items:center;gap:6px;flex:none;order:2}
+  .knvice{display:none;position:absolute;right:16px;top:calc(100% - 4px);z-index:30;flex-direction:column;gap:2px;min-width:min(260px,calc(100% - 32px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.18)}
+  .knvice.otev{display:flex}
+  .knvice>.nbtn{width:100%;justify-content:flex-start;border-color:transparent;background:transparent;box-shadow:none;text-align:left}
+  .knvice>.nbtn:active{background:var(--line-soft)}
+  /* záložky: všechny vidět na šířku displeje, počet pod názvem (dřív se poslední ořízla a posouvala) */
+  .knzal{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:4px 12px 10px}
+  .knzal button{flex-direction:column;gap:2px;padding:7px 2px;font-size:13.5px;min-width:0;justify-content:center}
+  .knzal button i{font-size:11px;padding:0 6px}
+}
+
+/* 0.40.0 PathCheck na počítači: zasunutý pravý panel (zůstane svislá lišta záložek). Zasouvá se přetažením okraje přes nejmenší šířku nebo dvojklikem
+   na okraj; šířka sloupce se animuje, obsah panelu má během animace pevnou šířku (nepřelévá se) a odjede za pravý okraj okna. */
+@media (min-width:901px) and (min-height:541px), (min-width:901px) and (orientation:portrait){
+  body:not(.mobil) #pcw.pcw .pcbody{grid-template-columns:52px minmax(0,1fr) auto}   /* šířku drží a animuje sám panel (sloupec auto) */
+  body:not(.mobil) #pcw.pcw .pcright{width:var(--pcpw,380px)}
+  body:not(.mobil) #pcw.pcw.pczasun .pcright{width:46px}
+  body:not(.mobil) #pcw.pcw.pcanim .pcright{transition:width .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+  body:not(.mobil) #pcw.pcw.pcanim .pcpanel{flex:none;width:calc(var(--pcpw,380px) - 46px)}
+  body:not(.mobil) #pcw.pcw.pczasun:not(.pcanim) .pcpanel{display:none}
+  body:not(.mobil) #pcw.pcw.pczasun .pctabs button.on{background:transparent;color:var(--pc-muted)}
+  body:not(.mobil) #pcw.pcw.pczasun .pctabs button.on:hover{background:var(--pc-panel2);color:var(--pc-ink)}
+  body:not(.mobil) #pcw.pcw.pczasun .pctabs .pctabsl{opacity:0}
+  body:not(.mobil) #pcw.pcw.pczasun .pctabs button.on::before{display:none}
+}
+
+/* 0.41.0 poznámky a chat nad PathCheckem (Ctrl+K): plovoucí okno, jde chytit za horní okraj a přesunout; zavře se s PathCheckem */
+body:has(#pcw) .pzdrawer:not(.pzdrawer-m){z-index:130;top:var(--plt,84px);left:var(--pll,auto);right:var(--plr,72px);bottom:auto;height:min(680px,calc(100vh - 130px));width:min(640px,calc(100vw - 32px));border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.5);transform:scale(.96);opacity:0;visibility:hidden;transition:transform .16s ease,opacity .16s ease,visibility 0s .16s}
+body:has(#pcw) .pzdrawer.on:not(.pzdrawer-m){transform:none;opacity:1;visibility:visible;transition:transform .16s ease,opacity .16s ease}
+body:has(#pcw) .pzdrawer.on:not(.pzdrawer-m)::before{content:"";position:absolute;left:0;right:44px;top:0;height:14px;cursor:move;z-index:2}
+body:has(#pcw) .pzdrawer.pltah{user-select:none;transition:none}
+/* 0.41.0 přejmenování operace: tužka u řádku operace (viditelná při najetí, na dotykových zařízeních stále) */
+#pcw .pcop .pcopprej{appearance:none;flex:none;align-self:center;width:28px;height:28px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--pc-muted);cursor:pointer;opacity:0;transition:opacity .12s,background .12s,color .12s}
+#pcw .pcop:hover .pcopprej,#pcw .pcop .pcopprej:focus-visible{opacity:1}
+#pcw .pcop .pcopprej:hover{background:var(--pc-panel2);border-color:var(--pc-line);color:var(--pc-ink)}
+#pcw .pcop .pcopprej svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none){ #pcw .pcop .pcopprej{opacity:.7} }
+/* 0.41.0 verze programu podle stroje (záložka Stroj) */
+#pcw .pcverl{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+#pcw .pcver{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--pc-line);border-radius:10px;background:var(--pc-panel2)}
+#pcw .pcver>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#pcw .pcver b{font-size:13px;color:var(--pc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pcw .pcver b i{font-style:normal;font-weight:500;font-size:11px;color:var(--pc-acc2);margin-left:6px}
+#pcw .pcver small{font-size:11.5px;color:var(--pc-muted)}
+/* 0.41.0 okno hlášení vývojáři */
+#hlaseni .hlasb{display:flex;flex-direction:column;gap:10px;min-width:min(520px,82vw)}
+#hlaseni .hlasl{font-size:13px;font-weight:600}
+#hlaseni .hlastxt{font:inherit;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.35));background:transparent;color:inherit;resize:vertical;min-height:110px}
+#hlaseni .hlasobr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#hlaseni .hlasinfo,#hlaseni .hlasprilohy{font-size:12.5px;color:var(--muted,#6b7280);margin:0}
+#hlaseni .hlasnahled{display:flex;align-items:flex-end;gap:10px}
+#hlaseni .hlasnahled img{max-width:220px;max-height:140px;border-radius:8px;border:1px solid var(--line,rgba(127,127,127,.35))}
+#hlaseni .hlasstav{font-size:13px;margin:0}
+#hlaseni .hlasstav.w{color:#b45309}
+
+/* 0.41.0 plovoucí poznámky a chat nad PathCheckem jsou tmavé jako PathCheck (má vlastní tmavý vzhled bez ohledu na téma aplikace; uživatel: „je v pathcheck vždy tmavé?“) */
+body:has(#pcw) .pzdrawer:not(.pzdrawer-m){color-scheme:dark;--paper:#16191E;--panel:#1F2329;--ink:#ECEFF3;--muted:#B0B8C3;--faint:#8A94A1;--line:#353B45;--line-soft:#2A2F37;--tool:#7DADFF;--tool-soft:#22324F;--stock:#5B6B82;--stock-soft:#232A35;--cut:#4CCB9C;--warn:#F0B44C;--warn-soft:#2E2514;--alarm:#FF8A7A;--alarm-soft:#33201E;--whome:var(--paper);--wcard:var(--panel);--wline:var(--line);--wink:var(--ink);--wmuted:var(--muted);--wacc:#6C9BFF;--whero:rgba(37,99,235,.13);--wheroP:color-mix(in srgb,#2563EB 13%,var(--paper));background:#22272E;border-color:#3A414C;color:var(--ink)}
+body:has(#pcw) .pzdrawer:not(.pzdrawer-m) .pzblok{background-color:#1B1F25!important;background-image:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(255,255,255,.075) 25px 26px)!important}
+
+/* 0.41.0 Diagnostika stroje (0473) */
+.pcdgl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.pcdgi{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:12.5px;line-height:1.4}
+.pcdgi b{font-weight:600;display:block;overflow-wrap:anywhere}
+.pcdgi small{display:block;color:var(--pc-muted);font-size:12px;margin-top:2px}
+.pcdgz{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1;margin-top:1px;border:1px solid currentColor}
+.pcdg-chyba .pcdgz{color:#ef5350}.pcdg-pozor .pcdgz{color:#f5b942}.pcdg-ok .pcdgz{color:#4caf7d}.pcdg-info .pcdgz{color:var(--pc-muted)}
+.pcdg-ok b,.pcdg-info b{font-weight:500}
+.pcdgt{display:flex;flex-direction:column;margin:10px 0 4px;font-size:12px;border:1px solid var(--pc-line);border-radius:8px;overflow:hidden}
+.pcdgr{display:grid;grid-template-columns:minmax(34px,.8fr) 34px minmax(70px,1.6fr) minmax(48px,1fr) minmax(84px,1.8fr);gap:6px;padding:4px 8px;align-items:baseline}
+.pcdgr+.pcdgr{border-top:1px solid var(--pc-line)}
+.pcdgr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pcdgh{color:var(--pc-muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#pcDgOsa{font-variant-numeric:tabular-nums;color:var(--pc-ink)}
+/* 0.41.0 Režie: video ze simulace (záložka Stroj) */
+.pcrzn{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px 10px;margin:10px 0}
+.pcrzn label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--pc-muted);min-width:0}
+.pcrzn select,.pcstakce select[data-pc="rzi-zaber"]{font:inherit;font-size:12.5px;color:var(--pc-ink);background:var(--pc-panel2);border:1px solid var(--pc-line);border-radius:8px;padding:5px 8px;min-width:0;max-width:100%}
+.pcrzn label.pcrzc,.pcrzk label.pcrzc{flex-direction:row;align-items:center;gap:6px;color:var(--pc-ink);font-size:12.5px;cursor:pointer}
+.pcrzn label.pcrzc{grid-column:1 / -1}
+.pcrzl{display:flex;flex-direction:column;gap:5px;margin:8px 0;max-height:min(42vh,380px);overflow-y:auto;overscroll-behavior:contain;padding-right:3px}   /* 0.41.0 desítky klíčů: posouvají se uvnitř */
+.pcrzk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px;border:1px solid var(--pc-line);border-radius:8px;background:var(--pc-panel2)}
+.pcrzk>b{min-width:16px;font-size:12px;color:var(--pc-muted);font-variant-numeric:tabular-nums}
+.pcrzk label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pc-muted)}
+.pcrzk input[type="number"]{width:64px;font:inherit;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--pc-ink);background:var(--pc-bg);border:1px solid var(--pc-line);border-radius:6px;padding:4px 6px}
+.pcrzp{flex:1 1 70px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--pc-ink);white-space:nowrap}
+.pcrzp small{color:var(--pc-muted);font-size:11px;margin-left:3px} .pcrzp small.pcrzs{color:#fbbf24}
+.pcrzk .pcbtn.pcstb{padding:3px 7px;font-size:12px}
+/* 0.42.0 video ze simulace: akce v mřížce, výběr hotového záběru přes celou šířku, scénář jako odkazy (Smazat vše červeně vpravo) */
+.pcstakce.pcrzbt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px} .pcrzbt>.pcbtn{justify-content:center;min-width:0} .pcrzbt>select[data-pc="rzi-zaber"]{grid-column:1/-1;width:100%}
+.pcrzsc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px} .pcrzsc .pclink{text-decoration:none} .pcrzsc .pclink:hover:not(:disabled){text-decoration:underline} .pcrzsc .pclink:disabled{opacity:.4;cursor:default} .pcrzsc .pcrzsm{margin-left:auto;color:#ef4444}
+#pcRziRam{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#pcRziRam i{position:absolute;display:block;border:1px dashed rgba(255,255,255,.7);box-shadow:0 0 0 4000px rgba(0,0,0,.42)}
+#pcRziOv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:#0b0d10;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.pcrzo{display:flex;flex-direction:column;gap:14px;width:min(560px,100%);max-height:100%;padding:20px 22px;border-radius:16px;background:#1a1d22;border:1px solid #2c3138;box-shadow:0 24px 80px rgba(0,0,0,.6);color:#e6e8eb;font-size:13.5px}
+.pcrzoh{display:flex;flex-direction:column;gap:2px;min-width:0} .pcrzoh b{font-size:17px;font-weight:650} .pcrzoh span{color:#9aa3ae;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcrzov{position:relative;align-self:center;max-width:100%;border-radius:10px;overflow:hidden;background:#000;border:1px solid #2c3138}
+.pcrzov canvas{display:block;width:100%;height:100%;object-fit:contain}
+.pcrzoc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:center;color:#9aa3ae;font-size:12.5px}
+.pcrzoc i{width:26px;height:26px;border-radius:50%;border:3px solid #33383f;border-top-color:#3b82f6;animation:pcrzot .9s linear infinite} @keyframes pcrzot{to{transform:rotate(360deg)}}
+.pcrzom{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .pcrzom span{padding:3px 9px;border-radius:999px;background:#272b31;color:#b9c0c9;font-size:12px;font-variant-numeric:tabular-nums}
+.pcrzor{display:flex;align-items:center;gap:12px} .pcrzor b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.pcrzob{flex:1;height:8px;border-radius:4px;background:#33383f;overflow:hidden} .pcrzob i{display:block;height:100%;width:0;background:#3b82f6;border-radius:4px;transition:width .15s linear}
+.pcrzos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .pcrzos div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#22262c;min-width:0} .pcrzos small{color:#9aa3ae;font-size:11.5px} .pcrzos b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pcrzof{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap} .pcrzof small{color:#9aa3ae;font-size:12px}
+@media (prefers-reduced-motion:reduce){ .pcrzoc i{animation:none} }
+.pcrzkk{margin:6px 0;font-size:12.5px} .pcrzkk summary{cursor:pointer;color:var(--pc-muted,#9aa3ae)} .pcrzkk p{margin:2px 0;color:var(--pc-muted,#9aa3ae)} .pcrzkk p.pcrzkx{color:#f59e0b} .pcrzkk[open]>div{max-height:min(30vh,240px);overflow-y:auto;overscroll-behavior:contain}
+.pcrzbez{margin:8px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.45);border-radius:10px;background:rgba(245,158,11,.08)} .pcrzbez p{margin:0 0 8px;font-size:12.5px;color:var(--pc-ink)} .pcrzbez p b{color:#fbbf24}
+@media (prefers-reduced-motion:reduce){ .pcrzob i{transition:none} }
+
+.chnblok{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}   /* 0.42.0 zablokovaní členové chatu */
+
+/* §PREHLEDNOST s859 · otáčky a posuv, převodník, drsnost; boční záložky na telefonu */
+.f.spdop input{color:var(--tool);background:var(--tool-soft)}
+.f.spdop .hint::after{content:attr(data-dopt);color:var(--tool);font-weight:600}
+.sprec{margin:12px 16px 0;padding:10px 12px;border-radius:10px;background:var(--tool-soft);font-size:13px;line-height:1.5;color:var(--ink)}
+.sprec:empty{display:none}
+.sprecpom,.sprecmat{display:block;color:var(--muted);font-size:12px}
+.sprecpom.nad b{color:#B45309}
+.ungrp{grid-column:1/-1;margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rgout .rgcil .v{color:var(--tool)}
+.rgcilpozn{color:#B45309}
+.drssvg .drs-pozn{font-size:11px}
+body.mobil .drssvg .sr-t{font-size:22px}
+body.mobil .drssvg .drs-pozn{font-size:19px}
+/* telefon: boční záložky leží přes pravý okraj karet, proto vpravo víc místa a vlevo o kus méně */
+body.mobil main > .card{margin-left:-8px;margin-right:14px}
+/* telefon: šipky ▲▼ v polích jsou na dotyk moc malé, číslo se píše klávesnicí nebo táhne prstem (v dílenském režimu zůstávají velké) */
+body.mobil:not(.dilna) .numwrap .spin{display:none}
+body.mobil:not(.dilna) .numwrap input{padding-right:12px !important}
+/* telefon: tažení prstem po číselném poli mění hodnotu (0212-tazeni-cisel.js); vodorovný tah si bere aplikace, svislý posouvá stránkou */
+body.mobil input[inputmode="decimal"]{touch-action:pan-y}
+body.tahne-cislo{user-select:none;-webkit-user-select:none}
+.f.tahne input{background:var(--tool-soft);color:var(--tool);box-shadow:0 0 0 2px var(--tool) inset}
+/* 0.42.2 změna stroje: krok pod pruhem na celou šířku; verze programu jdou otevřít klepnutím */
+.pcnacitani.pcnackrok #pcNacPct{grid-column:1/-1;font-size:12px}
+#pcw .pcver>span[data-pc="um-ver-otevri"]{cursor:pointer;border-radius:6px}
+#pcw .pcver>span[data-pc="um-ver-otevri"]:hover b{color:var(--pc-acc2)}
+#pcw .pcver>span[data-pc="um-ver-otevri"]:focus-visible{outline:2px solid var(--pc-acc);outline-offset:2px}
+/* 0.42.3 rady k mezím stroje v rámečku souhrnu ve Varováních: jen druhy mezí, které program přejede, jedna věta na řádek */
+.pcmezsum.pcmezsumr{display:block}
+.pcmezsumr .pcmezh{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.pcmezsumr .pcmezh>span{flex:1;min-width:0}
+.pcmezrady{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid color-mix(in srgb,#f59e0b 30%,transparent);display:grid;gap:6px;font-weight:400;text-align:left}
+.pcmezrady li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;line-height:1.35;margin:0}
+.pcmezrady .pcmezos{min-width:28px;text-align:center;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,#f59e0b 22%,transparent);color:var(--pc-ink)}
+.pcmezrady span{min-width:0;font-size:12px;color:var(--pc-ink)}
