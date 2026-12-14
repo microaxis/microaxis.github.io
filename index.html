@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MicroAxis · shop-floor calculations and PathCheck</title>
-<meta name="description" content="MicroAxis: shop-floor calculations for CNC machining and PathCheck, NC program checking for Heidenhain and ISO (Fanuc, Haas) with a free online demo. Android and Windows. · Dílenské výpočty pro CNC obrábění a kontrola NC programů Heidenhain a ISO (Fanuc, Haas).">
+<meta name="description" content="MicroAxis: shop-floor calculations for CNC machining and PathCheck, NC program checking with the machine, with a free online demo. Android, iPhone, iPad and Windows. · Dílenské výpočty pro CNC obrábění a kontrola NC programů i se strojem.">
 <meta property="og:title" content="MicroAxis · shop-floor calculations and PathCheck">
-<meta property="og:description" content="Spindle power, speeds, threads, tolerances, materials and NC program checking. Android and Windows.">
-<meta property="og:image" content="https://microaxis.github.io/img/og.png">
+<meta property="og:description" content="Spindle power, speeds, threads, tolerances, welds, materials and NC program checking with the machine. Android, iPhone, iPad and Windows.">
+<meta property="og:image" content="https://microaxis.eu/img/og.png">
+<meta property="og:url" content="https://microaxis.eu/">
+<link rel="canonical" href="https://microaxis.eu/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
+<style>[hidden]{display:none!important}
 :root{--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--acc:#2563EB;--acc2:#1D4ED8;--soft:#F8FAFC;--bg:#fff;--pc:#111418}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:light}
@@ -132,96 +134,337 @@ footer img{height:22px}
   section{padding:60px 0}
   .lb{padding:52px 8px 40px}.lb .pr,.lb .dl{top:auto;bottom:6px;transform:none}
 }
+
+/* 0.42.2: čísla pod hero */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats .w{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:22px;padding-bottom:22px;text-align:center}
+.stats b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.stats span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+/* funkce po kategoriích jako v aplikaci */
+.kats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;position:relative}
+.kat h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 12px}
+.kat h3 i{width:12px;height:12px;border-radius:4px;background:var(--k,#2563EB);flex:none}
+.kat ul{list-style:none;padding:0;margin:0}
+.kat li{padding:6px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.kat li:first-child{border-top:0;padding-top:0}
+.kat li b{font-weight:600}
+.kat li br,.kat li>span:not(.zdarma):not(.novy){display:none}
+.novy{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#16A34A;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.zdarma{display:inline-block;font-size:11px;font-weight:600;color:#166534;background:#DCFCE7;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.katpoz{font-size:14px;color:var(--muted);margin:18px 0 0}
+/* PathCheck: dlaždice */
+.pcfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.pcf{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px}
+.pcf b{display:block;color:#fff;font-size:16px;margin-bottom:6px}
+.pcf span{display:block;color:#9CA3AF;font-size:14.5px;line-height:1.5}
+.pcf i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(59,130,246,.16);color:#93C5FD;margin-bottom:12px}
+.pcf i svg{width:20px;height:20px}
+.ridici{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.ridici span{font-size:13.5px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;color:#E5E7EB}
+.ridici span em{font-style:normal;color:#9CA3AF}
+/* zdarma a Pro */
+.plany{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px}
+.plan h3{font-size:22px;margin:0 0 4px}
+.plan .cena{font-size:15px;color:var(--muted);margin:0 0 16px}
+.plan ul{list-style:none;padding:0;margin:0}
+.plan li{display:flex;gap:10px;padding:7px 0;font-size:15px;line-height:1.45;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#DCFCE7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan li span{color:var(--muted)}
+.plan.plpro{background:linear-gradient(160deg,#EFF6FF 0%,#fff 60%);border-color:#BFDBFE;box-shadow:0 20px 40px rgba(37,99,235,.08)}
+.plan.plpro li::before{background-color:#DBEAFE;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.akce{display:flex;gap:12px;align-items:flex-start;background:#2563EB;color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.45}
+.akce b{display:block;font-size:16px}
+/* spolupráce */
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;color:var(--muted)}
+/* sociální sítě */
+.soc{display:flex;gap:10px;margin-left:auto}
+.soc a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.soc a:hover{color:var(--acc);border-color:#BFDBFE}
+.soc svg{width:17px;height:17px}
+@media (max-width:960px){
+  .stats .w{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .kats,.pcfeat{grid-template-columns:repeat(2,1fr)}
+  .plany{grid-template-columns:minmax(0,1fr)}
+  .cards.c4{grid-template-columns:repeat(2,1fr)}
+  .soc{margin-left:0}
+}
+@media (max-width:560px){
+  .stats .w{grid-template-columns:repeat(2,1fr)}
+  .stats b{font-size:26px}
+  .kats,.pcfeat,.cards.c4{grid-template-columns:1fr}
+  .plan{padding:20px}
+}
+
+/* ===== v3: prodejní web ===== */
+[hidden]{display:none!important}
+.top .cta{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.top .cta:hover{background:var(--acc2)}
+.hero h1{font-size:56px}
+.hero .jist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14.5px;color:var(--muted)}
+.hero .jist span{display:inline-flex;align-items:center;gap:7px}
+.hero .jist span::before{content:"";width:16px;height:16px;border-radius:50%;background:#DCFCE7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.hero .mock .pcw{background:#111418}
+/* čísla */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:26px;padding-bottom:26px;text-align:center}
+.stats b{display:block;font-size:34px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.stats span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+/* PathCheck */
+.pchead{max-width:760px;margin:0 auto 44px;text-align:center}
+.pchead h2{font-size:44px}
+.pchead .sub{margin:0 auto 22px;font-size:19px}
+.pchead .pcdemo{justify-content:center;margin:0 0 18px}
+.pchead .pcdemo .btn{padding:14px 22px;font-size:16px}
+.ridici{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0}
+.ridici span{font-size:13.5px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;color:#E5E7EB}
+.ridici span em{font-style:normal;color:#9CA3AF}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.bt{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;min-height:340px}
+.b7{grid-column:span 7}.b5{grid-column:span 5}.b4{grid-column:span 4}
+.bt-t{padding:24px 26px 18px}
+.bt-t b{display:block;color:#fff;font-size:21px;letter-spacing:-.01em;margin-bottom:6px}
+.bt-t span{display:block;color:#9CA3AF;font-size:15.5px;line-height:1.5;max-width:440px}
+.bt-i{flex:1;position:relative;margin-top:auto}
+.bt-i img{display:block}
+.bt-i.siroky{margin:0 0 0 26px;border-radius:12px 0 0 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-left:1px solid rgba(255,255,255,.1);min-height:360px}
+.bt-i.siroky img{width:100%;height:100%;object-fit:cover;object-position:38% 45%;position:absolute;inset:0}
+.bt-i.panel{margin:0 26px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-bottom:0;height:230px;flex:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.bt-i.panel img{width:100%}
+.pcrow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.pcrow div{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.03)}
+.pcrow i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:rgba(59,130,246,.16);color:#93C5FD;flex:none}
+.pcrow i svg{width:18px;height:18px}
+.pcrow b{color:#E5E7EB;font-size:14.5px;font-weight:600;line-height:1.25}
+/* prohlídka výpočtů */
+.tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start;margin-top:34px}
+.tour-nav{display:flex;flex-direction:column;gap:6px}
+.tour-nav button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:2px 12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid transparent;width:100%}
+.tour-nav button i{grid-row:span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k)}
+.tour-nav button i svg{width:20px;height:20px}
+.tour-nav button b{font-size:16px;font-weight:600;color:var(--ink);line-height:1.2}
+.tour-nav button small{font-size:13.5px;color:var(--muted);line-height:1.3}
+.tour-nav button:hover{background:var(--soft)}
+.tour-nav button.on{background:#fff;border-color:var(--line);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.tour-nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.okno{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(15,23,42,.14),0 0 0 1px rgba(15,23,42,.07)}
+.okno-top{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#F1F5F9;border-bottom:1px solid var(--line)}
+.okno-top i{width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.okno-top span{margin-left:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.okno img{display:block;width:100%;height:auto;aspect-ratio:1040/650;object-fit:cover;object-position:top;transition:opacity .18s}
+.okno img.men{opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{font:inherit;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chips button:hover{border-color:#BFDBFE}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button em{font-style:normal;font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;border-radius:6px;padding:1px 6px}
+.chips button em.n{color:#fff;background:#16A34A;text-transform:uppercase;letter-spacing:.03em}
+.chips span{font-size:14px;color:var(--muted);padding:7px 4px}
+/* ceník */
+.plan li{border-top:0;padding:6px 0;font-size:15.5px}
+.plan.plpro li b{font-weight:600}
+.akce{font-size:15.5px}
+.plan .btn{margin-top:18px}
+/* pruh výhod */
+section.uzky{padding:0 0 84px}
+.pruh{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--soft);overflow:hidden}
+.pruh div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;text-align:center;border-left:1px solid var(--line)}
+.pruh div:first-child{border-left:0}
+.pruh i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#DBEAFE;color:var(--acc)}
+.pruh i svg{width:21px;height:21px}
+.pruh b{font-size:15px;font-weight:600;line-height:1.25}
+/* závěr */
+.dl-box h2{font-size:40px}
+/* nájezd při scrollu */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:1060px){
+  .top nav{display:none}
+  .top .cta{margin-left:auto}
+}
+@media (max-width:960px){
+  .hero h1{font-size:42px}
+  .stats .w{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .pchead h2{font-size:34px}
+  .b7,.b5{grid-column:span 12}.b4{grid-column:span 6}
+  .pcrow{grid-template-columns:repeat(2,1fr)}
+  .tour{grid-template-columns:minmax(0,1fr)}
+  .tour-nav{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .tour-nav::-webkit-scrollbar{display:none}
+  .tour-nav button{width:auto;grid-template-columns:auto;padding:8px 14px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none}
+  .tour-nav button i,.tour-nav button small{display:none}
+  .tour-nav button.on{background:var(--ink);border-color:var(--ink);box-shadow:none}
+  .tour-nav button.on b{color:#fff}
+  .pruh{grid-template-columns:repeat(2,1fr)}
+  .pruh div{border-left:0;border-top:1px solid var(--line)}
+  .pruh div:nth-child(-n+2){border-top:0}
+  .pruh div:nth-child(even){border-left:1px solid var(--line)}
+  .pruh div:last-child{grid-column:span 2;border-left:0}
+}
+@media (max-width:560px){
+  .hero h1{font-size:36px}
+  .b4{grid-column:span 12}
+  .bt{min-height:0}
+  .bt-t{padding:20px 20px 16px}
+  .bt-i.siroky{margin-left:20px;min-height:210px}
+  .bt-i.panel{margin:0 20px}
+  .pcrow{grid-template-columns:1fr}
+  .dl-box h2{font-size:30px}
+  .top .cta{padding:7px 12px;font-size:13.5px}
+}
+
+.faq .kick{color:var(--acc)}
+#galVse{font:inherit;font-size:14.5px;font-weight:600;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:none}
+#galVse:hover{border-color:#BFDBFE;color:var(--acc)}
+.plan{display:flex;flex-direction:column}
+.plan .dole{margin-top:auto;padding-top:20px}
+.plan .dole .btn{background:var(--acc)}
+@media (max-width:560px){.bt-i.siroky{min-height:230px}}
+@media (max-width:560px){
+  .okno{overflow:hidden}
+  .okno img{aspect-ratio:5/4;object-position:left top}
+  .pcrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcrow div{padding:12px}
+  .pcrow div:last-child{grid-column:span 2}
+}
 </style>
 </head>
 <body>
 <div class="top"><div class="w">
   <a class="logo" href="#"><img src="microaxis-napis.svg" alt="MicroAxis"></a>
   <nav>
-    <a href="#funkce"><span lang="cs">Funkce</span><span lang="en">Features</span></a>
     <a href="#pathcheck">PathCheck</a>
-    <a href="demo/" data-demo><span lang="cs">Vyzkoušet</span><span lang="en">Try it</span></a>
+    <a href="#funkce"><span lang="cs">Výpočty</span><span lang="en">Calculations</span></a>
+    <a href="#pro"><span lang="cs">Cena</span><span lang="en">Pricing</span></a>
     <a href="#ukazky"><span lang="cs">Ukázky</span><span lang="en">Screenshots</span></a>
-    <a href="#stahnout"><span lang="cs">Stáhnout</span><span lang="en">Download</span></a>
+    <a href="demo/" data-demo><span lang="cs">Vyzkoušet online</span><span lang="en">Try online</span></a>
   </nav>
+  <a class="cta" href="#stahnout"><span lang="cs">Stáhnout zdarma</span><span lang="en">Get it free</span></a>
   <div class="jaz" role="group" aria-label="Jazyk · Language"><button type="button" data-l="cs">CZ</button><button type="button" data-l="en">EN</button></div>
 </div></div>
 
 <header class="hero"><div class="w">
   <div>
-    <h1 lang="cs">Dílenské výpočty <em>a kontrola NC programů</em> v jedné aplikaci</h1>
-    <h1 lang="en">Shop-floor calculations <em>and NC program checking</em> in one app</h1>
-    <p class="lead" lang="cs">Řezné podmínky, výkon na vřetenu, závity, tolerance, materiály a PathCheck pro programy Heidenhain a ISO (Fanuc, Haas). V telefonu u stroje i na PC v kanceláři.</p>
-    <p class="lead" lang="en">Cutting data, spindle power, threads, tolerances, materials and PathCheck for Heidenhain and ISO (Fanuc, Haas) programs. On your phone at the machine and on your PC in the office.</p>
+    <h1 lang="cs">Spočítej to. Zkontroluj to. <em>Pak to pusť na stroj.</em></h1>
+    <h1 lang="en">Calculate it. Check it. <em>Then run it.</em></h1>
+    <p class="lead" lang="cs">Aplikace pro CNC dílnu. Spočítá řezné podmínky, výkon, závity a tolerance a nasimuluje NC program i se strojem dřív, než ho spustíš.</p>
+    <p class="lead" lang="en">The app for the CNC shop. It works out cutting data, power, threads and tolerances, and simulates your NC program with the machine before you run it.</p>
     <div class="btns">
       <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8l2.6 2.5-11 6.3 8.4-8.8zm0-2.6L7 1.9l11 6.3-2.6 2.5zm4 .4l2.4 1.4c.8.4.8 1.6 0 2l-2.4 1.4L16.6 12l2.8-1z"/></svg><span><small lang="cs">Stáhnout na</small><small lang="en">Get it on</small>Google Play</span></a>
+      <a class="btn" href="https://apps.apple.com/app/id6836824167"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.2zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span><small lang="cs">Stáhnout v</small><small lang="en">Download on the</small>App Store</span></a>
       <a class="btn sec" href="https://apps.microsoft.com/detail/9NHB3R9JZXDP"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg><span><small lang="cs">Stáhnout z</small><small lang="en">Get it from</small>Microsoft Store</span></a>
-      <a class="btn sec brzy" aria-disabled="true" title="Připravujeme / Coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.2zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span><small lang="cs">Připravujeme v</small><small lang="en">Coming soon to the</small>App Store</span></a>
     </div>
-    <div class="plat" lang="cs">Android a Windows, brzy i iPhone · česky a anglicky</div>
-    <div class="plat" lang="en">Android and Windows, iPhone coming soon · Czech and English</div>
+    <div class="jist" lang="cs"><span>Základ zdarma napořád</span><span>Pro teď zdarma pro všechny</span><span>Bez reklam</span></div>
+    <div class="jist" lang="en"><span>Basics free forever</span><span>Pro free for everyone right now</span><span>No ads</span></div>
     <a class="demolink" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušej PathCheck v prohlížeči, bez instalace</span><span lang="en">Try PathCheck in your browser, no install</span></a>
   </div>
   <div class="mock">
-    <div class="pcw"><img lang="cs" src="img/pc-home-cs.webp" alt="MicroAxis na PC" width="1440" height="900"><img lang="en" src="img/pc-home-en.webp" alt="MicroAxis on PC" width="1440" height="900"></div>
+    <div class="pcw"><img lang="cs" src="img/pc-pathcheck-prehled-cs.webp" alt="PathCheck na PC" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-prehled-en.webp" alt="PathCheck on PC" width="1600" height="900"></div>
     <div class="tel"><img lang="cs" src="img/tel-power-cs.webp" alt="MicroAxis v telefonu" width="780" height="1688"><img lang="en" src="img/tel-power-en.webp" alt="MicroAxis on a phone" width="780" height="1688"></div>
   </div>
 </div></header>
 
-<section id="funkce"><div class="w">
-  <p class="kick" lang="cs">Co umí</p><p class="kick" lang="en">What it does</p>
-  <h2 lang="cs">Všechno, co u stroje počítáš, na jednom místě</h2>
-  <h2 lang="en">Everything you calculate at the machine, in one place</h2>
-  <p class="sub" lang="cs">Vychází z ověřeného výpočetního sešitu z praxe. Výsledky sedí s referenčními výpočty na desetiny procenta.</p>
-  <p class="sub" lang="en">Built from a proven calculation workbook used in practice. Results match the reference calculations to a fraction of a percent.</p>
-  <div class="cards">
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b lang="cs">Otáčky a posuv</b><b lang="en">Speeds and feeds</b><span lang="cs">Vc, otáčky, posuv na zub i za minutu oběma směry, doporučená řezná rychlost.</span><span lang="en">Vc, spindle speed, feed per tooth and per minute both ways, recommended cutting speed.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b lang="cs">Výkon, moment a síly</b><b lang="en">Power, torque and forces</b><span lang="cs">11 případů frézování, vrtání a soustružení, průběh síly za otáčku.</span><span lang="en">11 milling, drilling and turning cases, force trace per revolution.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></i><b lang="cs">Databáze materiálů</b><b lang="en">Material database</b><span lang="cs">232 materiálů podle ČSN, EN i čísla, tvrdost, pevnost, řezné konstanty.</span><span lang="en">232 materials by standard name and number, hardness, strength, cutting constants.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></i><b lang="cs">Závity a předvrtání</b><b lang="en">Threads and tap drills</b><span lang="cs">616 závitů s průměrem předvrtání a vrtáku pro závitování.</span><span lang="en">616 threads with tap drill sizes.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M8 8v3M12 8v4M16 8v3"/></svg></i><b lang="cs">Tolerance a uložení</b><b lang="en">Tolerances and fits</b><span lang="cs">ISO 286, geometrické tolerance, rozteč otvorů, kužely.</span><span lang="en">ISO 286, geometric tolerances, bolt circles, tapers.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/></svg></i><b lang="cs">Drsnost, tvrdost, povlaky</b><b lang="en">Roughness, hardness, coatings</b><span lang="cs">Drsnost z posuvu a obráceně, převody HV, HB, HRC, Rm, 23 PVD povlaků.</span><span lang="en">Roughness from feed and back, HV/HB/HRC/Rm conversion, 23 PVD coatings.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></i><b lang="cs">Čas a cena</b><b lang="en">Time and cost</b><span lang="cs">Strojní čas, náklady operace a kalkulace ceny dílu.</span><span lang="en">Machining time, operation cost and part price quotes.</span></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6l2 2h8v14H4z"/></svg></i><b lang="cs">Knihovna a dokumenty</b><b lang="en">Library and documents</b><span lang="cs">Nástroje, držáky a sestavy, vlastní dokumenty, projekty a poznámky.</span><span lang="en">Tools, holders and assemblies, your own documents, projects and notes.</span></div>
+<div class="stats"><div class="w">
+  <div><b>40+</b><span lang="cs">výpočtů a tabulek</span><span lang="en">calculators and tables</span></div>
+  <div><b>232</b><span lang="cs">materiálů s řeznými konstantami</span><span lang="en">materials with cutting constants</span></div>
+  <div><b>616</b><span lang="cs">závitů s předvrtáním</span><span lang="en">threads with tap drills</span></div>
+  <div><b>5</b><span lang="cs">os v simulaci stroje</span><span lang="en">axes in the machine simulation</span></div>
+</div></div>
+
+<section class="pcsec" id="pathcheck"><div class="w">
+  <div class="pchead rv">
+    <p class="kick">PathCheck</p>
+    <h2 lang="cs">Zkontroluj NC program dřív, než ho pustíš na stroj</h2>
+    <h2 lang="en">Check your NC program before it hits the machine</h2>
+    <p class="sub" lang="cs">Kolizi, přetížené vřeteno i čas cyklu uvidíš dřív, než zmáčkneš start.</p>
+    <p class="sub" lang="en">See the collision, the overloaded spindle and the cycle time before you press start.</p>
+    <div class="pcdemo"><a class="btn" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušet v prohlížeči</span><span lang="en">Try it in your browser</span></a>
+      <span class="pro" lang="cs">Součást MicroAxis Pro</span><span class="pro" lang="en">Part of MicroAxis Pro</span></div>
+    <div class="ridici" lang="cs"><span>Heidenhain Klartext</span><span>ISO (Fanuc, Haas) <em>zkušebně</em></span><span>Sinumerik 840D <em>zkušebně</em></span></div>
+    <div class="ridici" lang="en"><span>Heidenhain Klartext</span><span>ISO (Fanuc, Haas) <em>preview</em></span><span>Sinumerik 840D <em>preview</em></span></div>
+  </div>
+  <div class="bento">
+    <div class="bt b7 rv"><div class="bt-t"><b lang="cs">Stroj ve simulaci</b><b lang="en">The machine in the simulation</b><span lang="cs">Uvidíš, jestli stroj nenarazí a jestli osy dojedou. S vlastním strojem z NX nebo s vestavěným 5osým MicroAxis 5X.</span><span lang="en">See whether the machine clears and the axes reach. With your own machine from NX or the built-in 5-axis MicroAxis 5X.</span></div>
+      <div class="bt-i siroky"><img lang="cs" src="img/b-3d-cs.webp" alt="" loading="lazy"><img lang="en" src="img/b-3d-en.webp" alt="" loading="lazy"></div></div>
+    <div class="bt b5 rv"><div class="bt-t"><b lang="cs">Úběr materiálu</b><b lang="en">Material removal</b><span lang="cs">Díl vzniká před očima. 3+2 i souvislých 5 os.</span><span lang="en">Watch the part take shape. 3+2 and simultaneous 5-axis.</span></div>
+      <div class="bt-i siroky"><img src="img/pathcheck-anim.webp" alt="" loading="lazy"></div></div>
+    <div class="bt b4 rv"><div class="bt-t"><b lang="cs">Čas cyklu a výkon</b><b lang="en">Cycle time and power</b><span lang="cs">Víš, jak dlouho to pojede a kolik si vřeteno vezme.</span><span lang="en">Know how long it runs and how much the spindle takes.</span></div>
+      <div class="bt-i panel"><img lang="cs" src="img/b-sum-cs.webp" alt="" loading="lazy"><img lang="en" src="img/b-sum-en.webp" alt="" loading="lazy"></div></div>
+    <div class="bt b4 rv"><div class="bt-t"><b>Monitoring</b><span lang="cs">Kde se vřeteno nadře, ukáže graf.</span><span lang="en">The chart shows where the spindle works hardest.</span></div>
+      <div class="bt-i panel"><img lang="cs" src="img/b-mon-cs.webp" alt="" loading="lazy"><img lang="en" src="img/b-mon-en.webp" alt="" loading="lazy"></div></div>
+    <div class="bt b4 rv"><div class="bt-t"><b lang="cs">Nástroje a držáky</b><b lang="en">Tools and holders</b><span lang="cs">Držáky přiřadí sám a poradí vysunutí.</span><span lang="en">Assigns holders and suggests the stick-out.</span></div>
+      <div class="bt-i panel"><img lang="cs" src="img/b-nas-cs.webp" alt="" loading="lazy"><img lang="en" src="img/b-nas-en.webp" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="pcrow rv">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></i><b lang="cs">Porovnání s modelem</b><b lang="en">Comparison with the model</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4"/></svg></i><b lang="cs">Upínky a přípravky</b><b lang="en">Clamps and fixtures</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></i><b lang="cs">Seřizovací protokol</b><b lang="en">Setup sheet</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></i><b lang="cs">Video ze simulace</b><b lang="en">Simulation video</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></i><b lang="cs">Export z NX</b><b lang="en">NX export</b></div>
   </div>
 </div></section>
 
-<section class="pcsec" id="pathcheck"><div class="w">
-  <div class="pcgrid">
-    <div class="pcl">
-      <p class="kick">PathCheck</p>
-      <h2 lang="cs">Zkontroluj NC program dřív, než ho pustíš na stroj</h2>
-      <h2 lang="en">Check your NC program before it hits the machine</h2>
-      <p class="sub" lang="cs">PathCheck načte program Heidenhain (Klartext) nebo ISO (Fanuc, Haas), nasimuluje úběr materiálu a ukáže, kde hrozí problém.</p>
-      <p class="sub" lang="en">PathCheck loads a Heidenhain (Klartext) or ISO (Fanuc, Haas) program, simulates material removal and shows where trouble is.</p>
-      <ul lang="cs">
-        <li><i></i><span><b>Simulace úběru</b> z BLK FORM nebo STL polotovaru, 3+2 (PLANE) i souvislé 5osé obrábění (M128), cykly vrtání, závitů, kapes a ploch</span></li>
-        <li><i></i><span><b>Kolize</b> stopky a držáku, rychloposuvy do materiálu i těsně nad ním, řez se stojícím vřetenem</span></li>
-        <li><i></i><span><b>Export z NX</b> doplňkem: program, polotovar, hotový díl, upínky i stroj s kinematikou, kolize stroje a výměna nástroje</span></li>
-        <li><i></i><span><b>Výkon a moment vřetena</b> na každém řádku, čas cyklu se zrychlením os, tolerancí dráhy (cyklus 32) i brzdami otočných os</span></li>
-        <li><i></i><span><b>Měření z programu</b>: průměr díry, závit, rozteč děr a rádius z kódu</span></li>
-        <li><i></i><span><b>Přehrávání</b>, které u problému samo zpomalí; klik na varování ukáže místo</span></li>
-        <li><i></i><span><b>Rychlý výpočet</b> na grafické kartě nebo na všech jádrech procesoru</span></li>
-      </ul>
-      <ul lang="en">
-        <li><i></i><span><b>Material removal</b> from BLK FORM or an STL stock, 3+2 (PLANE) and simultaneous 5-axis (M128), drilling, thread, pocket and face cycles</span></li>
-        <li><i></i><span><b>Collisions</b> of shank and holder, rapids into or just above the material, cutting with a stopped spindle</span></li>
-        <li><i></i><span><b>NX export</b> add-on: program, stock, finished part, fixtures and the machine with kinematics, machine collisions and tool change</span></li>
-        <li><i></i><span><b>Spindle power and torque</b> on every line, cycle time with axis acceleration, path tolerance (cycle 32) and rotary axis clamping</span></li>
-        <li><i></i><span><b>Measuring from the program</b>: hole diameter, thread, hole spacing and radius from the code</span></li>
-        <li><i></i><span><b>Playback</b> that slows down at problems; click a warning to see the spot</span></li>
-        <li><i></i><span><b>Fast</b> on the graphics card or on all processor cores</span></li>
-      </ul>
-      <div class="pcdemo"><a class="btn" href="demo/" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="cs">Vyzkoušet v prohlížeči</span><span lang="en">Try it in your browser</span></a>
-        <small lang="cs">Ukázka s vestavěnými programy, běží přímo v prohlížeči.</small><small lang="en">A demo with built-in programs that runs right in your browser.</small></div>
-      <span class="pro" lang="cs">Součást MicroAxis Pro</span><span class="pro" lang="en">Part of MicroAxis Pro</span>
+<section id="funkce"><div class="w">
+  <p class="kick rv" lang="cs">Výpočty a tabulky</p><p class="kick rv" lang="en">Calculations and tables</p>
+  <h2 class="rv" lang="cs">Konec listování v tabulkách</h2>
+  <h2 class="rv" lang="en">No more flipping through tables</h2>
+  <p class="sub rv" lang="cs" style="margin-bottom:0">Výsledek máš dřív, než bys našel správnou stránku. Klikni a podívej se dovnitř.</p>
+  <p class="sub rv" lang="en" style="margin-bottom:0">You get the result before you would find the right page. Click to look inside.</p>
+  <div class="tour rv">
+    <div class="tour-nav" id="tourNav" role="tablist"></div>
+    <div class="tour-view">
+      <div class="okno">
+        <div class="okno-top"><i></i><i></i><i></i><span id="tourTit"></span></div>
+        <img id="tourImg" alt="" width="1040" height="650">
+      </div>
+      <div class="chips" id="tourChips"></div>
     </div>
-    <div class="pcimg"><img src="img/pathcheck-anim.webp" alt="PathCheck: simulace úběru oběžného kola / impeller material removal" width="960" height="588"></div>
   </div>
-  <div class="pcmini">
-    <figure data-g="pc" data-v="pathcheck-upinky"><img lang="cs" src="img/pc-pathcheck-upinky-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-upinky-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Export z NX: polotovar, hotový díl, svěrák a nástroje v držácích</figcaption><figcaption lang="en">NX export: stock, finished part, vice and tools in holders</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-varovani2"><img lang="cs" src="img/pc-pathcheck-varovani2-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-varovani2-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Kolize stopky s materiálem: klik na varování ukáže místo</figcaption><figcaption lang="en">Shank collision with the material: click a warning to see the spot</figcaption></figure>
-    <figure data-g="pc" data-v="pathcheck-cam"><img lang="cs" src="img/pc-pathcheck-cam-cs.webp" alt="" loading="lazy" width="1600" height="900"><img lang="en" src="img/pc-pathcheck-cam-en.webp" alt="" loading="lazy" width="1600" height="900"><figcaption lang="cs">Program z CAMu: tři frézy, časy a výkon po nástrojích</figcaption><figcaption lang="en">A CAM program: three mills, times and power per tool</figcaption></figure>
+</div></section>
+
+<section id="pro"><div class="w">
+  <p class="kick rv" lang="cs">Cena</p><p class="kick rv" lang="en">Pricing</p>
+  <h2 class="rv" lang="cs">Začni zdarma. Pro kup jednou a máš ho napořád.</h2><h2 class="rv" lang="en">Start for free. Buy Pro once and keep it for good.</h2>
+  <p class="sub rv" lang="cs">Žádné předplatné, žádné reklamy.</p>
+  <p class="sub rv" lang="en">No subscription, no ads.</p>
+  <div class="plany rv">
+    <div class="plan">
+      <h3 lang="cs">Zdarma</h3><h3 lang="en">Free</h3>
+      <p class="cena" lang="cs">napořád</p><p class="cena" lang="en">forever</p>
+      <ul lang="cs"><li>Otáčky a posuv</li><li>ISO 286 a geometrické tolerance</li><li>Svary</li><li>Závity a předvrtání</li><li>Převody tvrdosti a jednotek</li></ul>
+      <ul lang="en"><li>Speeds and feeds</li><li>ISO 286 and geometric tolerances</li><li>Welds</li><li>Threads and tap drills</li><li>Hardness and unit conversion</li></ul>
+      <div class="dole"><a class="btn" href="#stahnout"><span lang="cs">Stáhnout zdarma</span><span lang="en">Get it free</span></a></div>
+    </div>
+    <div class="plan plpro">
+      <h3>MicroAxis Pro</h3>
+      <p class="cena" lang="cs">jednorázově · cenu ukáže obchod ve tvé měně</p><p class="cena" lang="en">one-time · the store shows the price in your currency</p>
+      <div class="akce" lang="cs"><span><b>Teď je Pro zdarma pro všechny.</b>Později bude placený. Kdo ho koupí teď, má ho natrvalo za zaváděcí cenu.</span></div>
+      <div class="akce" lang="en"><span><b>Pro is free for everyone right now.</b>It will be paid later. Buy it now and keep it for good at the introductory price.</span></div>
+      <ul lang="cs"><li><span><b>PathCheck</b> · kontrola NC programů se strojem</span></li><li><span><b>Výkon, moment a síly</b> na vřetenu</span></li><li><span><b>Pokročilé výpočty</b> · průhyb, chvění, trvanlivost</span></li><li><span><b>232 materiálů</b>, povlaky, nástroje a držáky</span></li><li><span><b>Čas, náklady a kalkulace ceny</b></span></li><li><span><b>Všechny budoucí funkce Pro</b></span></li></ul>
+      <ul lang="en"><li><span><b>PathCheck</b> · NC program checking with the machine</span></li><li><span><b>Spindle power, torque and forces</b></span></li><li><span><b>Advanced calculations</b> · deflection, chatter, tool life</span></li><li><span><b>232 materials</b>, coatings, tools and holders</span></li><li><span><b>Time, cost and price quotes</b></span></li><li><span><b>All future Pro features</b></span></li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="spoluprace" class="uzky"><div class="w">
+  <div class="pruh rv">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></i><b lang="cs">Skupinový chat</b><b lang="en">Group chat</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6l2 2h8v14H4z"/></svg></i><b lang="cs">Sdílená složka dílny</b><b lang="en">Shared shop folder</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 01-.6-10 6 6 0 0111.5 1.5A4 4 0 0117.5 18z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></i><b lang="cs">Zálohy na Google Disk</b><b lang="en">Google Drive backups</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i><b lang="cs">Telefon, tablet i PC</b><b lang="en">Phone, tablet and PC</b></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg></i><b lang="cs">Bez reklam a sledování</b><b lang="en">No ads, no tracking</b></div>
   </div>
 </div></section>
 
@@ -233,21 +476,41 @@ footer img{height:22px}
     <button type="button" data-zar="tel"><span lang="cs">Telefon</span><span lang="en">Phone</span></button>
   </div>
   <div class="gal" id="gal"></div>
+  <p style="text-align:center;margin:22px 0 0"><button type="button" id="galVse" class="btn sec" style="cursor:pointer"></button></p>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w faq">
+  <p class="kick" lang="cs">Otázky</p><p class="kick" lang="en">Questions</p>
+  <h2 lang="cs">Časté otázky</h2><h2 lang="en">FAQ</h2>
+  <div lang="cs">
+    <details><summary>Je MicroAxis zdarma?</summary><p>Základní výpočty jsou zdarma napořád. MicroAxis Pro je jednorázový nákup bez předplatného. Teď je Pro zdarma pro všechny. Kdo ho koupí, než bude placený, má ho natrvalo za zaváděcí cenu.</p></details>
+    <details><summary>Které řídicí systémy PathCheck čte?</summary><p>Heidenhain Klartext. Programy ISO (Fanuc, Haas) a Sinumerik 840D z postprocesoru NX čte zkušebně, dráhy porovnej se simulací v CAM.</p></details>
+    <details><summary>Potřebuju vlastní stroj?</summary><p>Na vyzkoušení je vestavěný 5osý stroj MicroAxis 5X. Pro skutečnou kontrolu svých programů si nahraj vlastní stroj z NX doplňkem MicroAxis, i s kinematikou a mezemi os.</p></details>
+    <details><summary>Nahradí PathCheck kontrolu na stroji?</summary><p>Ne. PathCheck je simulace podle programu a zadaných nástrojů a pomůže najít chyby dřív. Nenahrazuje zkušební běh ani kontrolu na stroji.</p></details>
+    <details><summary>Kde jsou moje data?</summary><p>Ve tvém zařízení nebo ve složce, kterou si zvolíš. Aplikace nemá reklamy ani sledování. Na server jde jen to, co sám pošleš: chat a hlášení. Zálohy na Google Disk jen po přihlášení.</p></details>
+  </div>
+  <div lang="en">
+    <details><summary>Is MicroAxis free?</summary><p>The basic calculations are free forever. MicroAxis Pro is a one-time purchase with no subscription. Right now Pro is free for everyone. Buy it before it becomes paid and you keep it for good at the introductory price.</p></details>
+    <details><summary>Which controls does PathCheck read?</summary><p>Heidenhain Klartext. ISO (Fanuc, Haas) and Sinumerik 840D programs from the NX postprocessor are read as a preview; compare the paths with your CAM simulation.</p></details>
+    <details><summary>Do I need my own machine?</summary><p>The built-in 5-axis MicroAxis 5X is there to try things out. For a real check of your programs, bring your own machine from NX with the MicroAxis add-on, including kinematics and axis limits.</p></details>
+    <details><summary>Does PathCheck replace checking on the machine?</summary><p>No. PathCheck is a simulation based on the program and the tools entered, and helps you find mistakes earlier. It does not replace a dry run or checking on the machine.</p></details>
+    <details><summary>Where is my data?</summary><p>On your device or in a folder you choose. The app has no ads and no tracking. Only what you send yourself reaches the server: chat and reports. Google Drive backups only after you sign in.</p></details>
+  </div>
 </div></section>
 
 <section id="stahnout" style="padding-top:20px"><div class="w">
   <div class="dl-box">
     <div>
-      <h2 lang="cs">Stáhni si MicroAxis</h2><h2 lang="en">Get MicroAxis</h2>
-      <p lang="cs">Základní výpočty jsou zdarma. MicroAxis Pro je jednorázový nákup v aplikaci a odemkne PathCheck, zálohu na Google Disk a další funkce.</p>
-      <p lang="en">The basic calculations are free. MicroAxis Pro is a one-time in-app purchase that unlocks PathCheck, Google Drive backup and more.</p>
+      <h2 lang="cs">Vyzkoušej to ještě dnes</h2><h2 lang="en">Try it today</h2>
+      <p lang="cs">Základní výpočty jsou zdarma. MicroAxis Pro je jednorázový nákup v aplikaci a teď je zdarma pro všechny.</p>
+      <p lang="en">The basic calculations are free. MicroAxis Pro is a one-time in-app purchase and is free for everyone right now.</p>
       <div class="btns">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><span><small lang="cs">Android</small><small lang="en">Android</small>Google Play</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=cz.jirisloboda.microaxis"><span><small>Android</small>Google Play</span></a>
+        <a class="btn" href="https://apps.apple.com/app/id6836824167"><span><small>iPhone · iPad</small>App Store</span></a>
         <a class="btn" href="https://apps.microsoft.com/detail/9NHB3R9JZXDP"><span><small>Windows</small>Microsoft Store</span></a>
-        <a class="btn brzy" aria-disabled="true"><span><small lang="cs">iPhone · připravujeme</small><small lang="en">iPhone · coming soon</small>App Store</span></a>
       </div>
     </div>
-    <div class="qr"><img src="qr.svg" alt="QR microaxis.github.io">microaxis.github.io</div>
+    <div class="qr"><img src="qr.svg" alt="QR microaxis.eu">microaxis.eu</div>
   </div>
 </div></section>
 
@@ -256,6 +519,11 @@ footer img{height:22px}
   <span>Jiří Sloboda · <a href="mailto:microaxisguide@gmail.com">microaxisguide@gmail.com</a></span>
   <a href="privacy.html"><span lang="cs">Ochrana osobních údajů</span><span lang="en">Privacy</span></a>
   <a href="terms.html"><span lang="cs">Podmínky</span><span lang="en">Terms</span></a>
+  <div class="soc">
+    <a href="https://www.youtube.com/channel/UCIsf17rK3FHt3p8CC0B-3EQ" aria-label="YouTube" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></a>
+    <a href="https://www.facebook.com/1483697011493126" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5a20 20 0 00-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.3H8.1v3h2.5V21z"/></svg></a>
+    <a href="https://www.instagram.com/microaxis/" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+  </div>
 </div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ukázka"><img alt=""><p></p>
@@ -266,36 +534,40 @@ footer img{height:22px}
 const H=document.documentElement;
 let jaz='en'; try{ jaz=localStorage.getItem('jaz')||'en'; }catch(e){}   // výchozí angličtina, čeština přepínačem (volba se pamatuje)
 function nastavJaz(l){ jaz=l; H.lang=l; document.querySelectorAll('[data-demo]').forEach(a=>a.setAttribute('href','demo/?lang='+l)); document.title=l==='cs'?'MicroAxis · dílenské výpočty a PathCheck':'MicroAxis · shop-floor calculations and PathCheck'; document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); try{ localStorage.setItem('jaz',l); }catch(e){} kresli(); }
-const P={pc:[['pathcheck-upinky','PathCheck: export z NX se svěrákem a nástroji v držácích','PathCheck: NX export with a vice and tools in holders'],['pathcheck-varovani2','PathCheck: kolize stopky a seznam varování','PathCheck: shank collision and the warning list'],['pathcheck-cam','PathCheck: program z CAMu, nástroje s časy a výkonem','PathCheck: a CAM program, tools with times and power'],['pathcheck-prehled','PathCheck: 5osá simulace oběžného kola, výkon vřetena na časové ose','PathCheck: 5-axis impeller simulation, spindle power on the timeline'],
-  ['pathcheck-varovani','PathCheck: varování a rychloposuv do materiálu','PathCheck: warnings and a rapid into material'],
-  ['pathcheck-mereni','PathCheck: měření z programu','PathCheck: measuring from the program'],
-  ['pathcheck-nastroje','PathCheck: nástroje programu s časy a výkonem','PathCheck: program tools with times and power'],
-  ['pathcheck-kontroly','PathCheck: nastavení kontrol kolizí','PathCheck: collision check settings'],
-  ['pathcheck-zavit','PathCheck: díry po závitování se symbolickými závity','PathCheck: tapped holes with symbolic threads'],
+const P={pc:[['pathcheck-prehled','PathCheck: ukázka na stroji MicroAxis 5X, čas cyklu a výkon','PathCheck: a sample on the MicroAxis 5X, cycle time and power'],['pathcheck-monitor','PathCheck: Monitoring, budíky a grafy během přehrávání','PathCheck: Monitoring, gauges and charts during playback'],['pathcheck-upinky','PathCheck: export z NX se svěrákem a nástroji v držácích','PathCheck: NX export with a vise and tools in holders'],['pathcheck-varovani2','PathCheck: kolize stopky a seznam varování','PathCheck: shank collision and the warning list'],['pathcheck-cam','PathCheck: program z CAMu, nástroje s časy a výkonem','PathCheck: a CAM program, tools with times and power'],
+  ['home','Hlavní stránka s hledáním, které počítá','Home with a search that calculates'],
+  ['svar','Svary: značka ISO 2553 na výkrese a ve spoji','Welds: ISO 2553 symbol on the drawing and in the joint'],
   ['power','Výkon, moment a síly na vřetenu, průběh síly za otáčku','Spindle power, torque and forces, force trace per revolution'],
+  ['speed','Otáčky a posuv','Speeds and feeds'],
   ['fit','ISO 286: uložení, úchylky a vůle','ISO 286 fits, deviations and clearance'],
-  ['krit','Kritická hloubka řezu a stabilní kapsy','Critical depth of cut and stability lobes'],
-  ['bcd','Rozteč otvorů a polygon','Bolt circle and polygon'],
+  ['gdt','Geometrické tolerance ISO 1101','Geometric tolerances ISO 1101'],
+  ['rough','Drsnost povrchu','Surface roughness'],
+  ['zav','Závity a předvrtání','Threads and tap drills'],
   ['mat','Databáze materiálů (ČSN, EN, kc1.1)','Material database (EN, ČSN, kc1.1)'],
   ['kal','Kalkulace ceny dílu','Part price quote'],
+  ['opt','Optimalizace posuvu','Feed optimisation'],
+  ['krit','Kritická hloubka řezu a stabilní kapsy','Critical depth of cut and stability lobes'],
   ['pruhyb','Průhyb nástroje','Tool deflection'],
-  ['home','Plocha s nástroji a dokumenty','Home with tools and documents']],
- tel:[['pathcheck-prehled','PathCheck v telefonu','PathCheck on the phone'],['pathcheck-varovani','PathCheck: varování','PathCheck: warnings'],['pathcheck-zavit','PathCheck: symbolické závity','PathCheck: symbolic threads'],
-  ['power','Výkon a síly','Power and forces'],['fit','ISO 286 uložení','ISO 286 fits'],['zav','Závity a předvrtání','Threads and tap drills'],['home','Plocha','Home']]};
+  ['bcd','Rozteč otvorů a polygon','Bolt circle and polygon']],
+ tel:[['home','Hlavní stránka','Home'],['power','Výkon a síly','Power and forces'],['svar','Svary','Welds'],['fit','ISO 286 uložení','ISO 286 fits'],['zav','Závity a předvrtání','Threads and tap drills'],['speed','Otáčky a posuv','Speeds and feeds']]};
 let zar='pc', i=0, akt=P.pc;
 const g=document.getElementById('gal'), lb=document.getElementById('lb'), lbi=lb.querySelector('img'), lbp=lb.querySelector('p');
 const src=(z,v)=>`img/${z}-${v}-${jaz}.webp`, pop=x=>jaz==='cs'?x[1]:x[2];
+let vse=false;
 function kresli(){
   document.querySelectorAll('[data-zar]').forEach(b=>b.classList.toggle('on',b.dataset.zar===zar));
   g.className='gal'+(zar==='tel'?' tel':'');
-  const jinde=zar==='pc'?new Set([...document.querySelectorAll('.pcmini figure')].map(f=>f.dataset.v).concat(['pathcheck-zavit'])):new Set();   // co je vidět o kus výš (a skoro stejný záběr) se v mřížce neopakuje, v prohlížení po kliknutí zůstává
-  g.innerHTML=P[zar].map((x,k)=>jinde.has(x[0])?'':`<figure data-i="${k}"><img src="${src(zar,x[0])}" alt="${pop(x)}" loading="lazy" width="${zar==='pc'?1600:780}" height="${zar==='pc'?(x[0].startsWith('pathcheck')?900:1000):1690}"><figcaption>${pop(x)}</figcaption></figure>`).join('');
+  const jinde=zar==='pc'?new Set([...document.querySelectorAll('.pcmini figure')].map(f=>f.dataset.v).concat([])):new Set();   // co je vidět o kus výš (a skoro stejný záběr) se v mřížce neopakuje, v prohlížení po kliknutí zůstává
+  const L=P[zar].map((x,k)=>[x,k]).filter(q=>!jinde.has(q[0][0])), N=zar==='pc'?8:6, V=vse?L:L.slice(0,N);
+  g.innerHTML=V.map(([x,k])=>`<figure data-i="${k}"><img src="${src(zar,x[0])}" alt="${pop(x)}" loading="lazy" width="${zar==='pc'?1600:780}" height="${zar==='pc'?(x[0].startsWith('pathcheck')?900:1000):1688}"><figcaption>${pop(x)}</figcaption></figure>`).join('');
+  const vb=document.getElementById('galVse'); vb.hidden=vse||L.length<=N; vb.textContent=jaz==='cs'?`Zobrazit všech ${L.length} ukázek`:`Show all ${L.length} screenshots`;
 }
 function ukaz(z,k){ akt={z,L:P[z]}; i=(k+akt.L.length)%akt.L.length; lbi.src=src(z,akt.L[i][0]); lbi.alt=pop(akt.L[i]); lbp.textContent=pop(akt.L[i]); lb.classList.add('on'); }
 function zavri(){ lb.classList.remove('on'); }
 document.addEventListener('click',e=>{
   const l=e.target.closest('[data-l]'); if(l){ nastavJaz(l.dataset.l); return; }
-  const z=e.target.closest('[data-zar]'); if(z){ zar=z.dataset.zar; kresli(); return; }
+  const z=e.target.closest('[data-zar]'); if(z){ zar=z.dataset.zar; vse=false; kresli(); return; }
+  if(e.target.closest('#galVse')){ vse=true; kresli(); return; }
   const f=e.target.closest('#gal figure'); if(f){ ukaz(zar,+f.dataset.i); return; }
   const m=e.target.closest('.pcmini figure'); if(m){ ukaz('pc',P.pc.findIndex(x=>x[0]===m.dataset.v)); return; }
   if(e.target.closest('.lb .x')||e.target===lb) zavri();
@@ -305,6 +577,24 @@ document.addEventListener('click',e=>{
 addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') zavri(); if(e.key==='ArrowLeft') ukaz(akt.z,i-1); if(e.key==='ArrowRight') ukaz(akt.z,i+1); });
 let tx=null; lb.addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; },{passive:true});
 lb.addEventListener('touchend',e=>{ if(tx==null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) ukaz(akt.z,i+(d<0?1:-1)); tx=null; });
+
+/* prohlídka výpočtů */
+const TOUR=[{"id":"rez","k":"#2563EB","cs":"Řezné podmínky","en":"Cutting data","scs":"otáčky, posuv, výkon, síly","sen":"speed, feed, power, forces","ik":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v4M12 16v4M4 12h4M16 12h4\"/>","t":[["speed","Otáčky a posuv","Speeds and feeds",1],["power","Výkon, moment a síly","Power, torque and forces",0],["rough","Drsnost povrchu","Surface roughness",0],["units","Převodník jednotek","Unit converter",1]]},{"id":"rozm","k":"#16A34A","cs":"Rozměry a tolerance","en":"Dimensions and tolerances","scs":"uložení, závity, svary","sen":"fits, threads, welds","ik":"<path d=\"M3 17L17 3l4 4L7 21z\"/><path d=\"M14 6l2 2M11 9l2 2M8 12l2 2\"/>","t":[["fit","ISO 286 uložení","ISO 286 fits",1],["zav","Závity a předvrtání","Threads and tap drills",1],["svar","Svary","Welds",2],["gdt","Geometrické tolerance","Geometric tolerances",1],["bcd","Rozteč otvorů","Bolt circle",0],["kuz","Kužel","Taper",0]]},{"id":"mat","k":"#D39E00","cs":"Materiály","en":"Materials","scs":"232 materiálů, tvrdost, destičky","sen":"232 materials, hardness, inserts","ik":"<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>","t":[["mat","Databáze materiálů","Material database",0],["hard","Převody tvrdosti","Hardness conversion",1],["tvrd","Tvrdokov a VBD","Carbide and inserts",0]],"vic":["povlaky, nitridace","coatings, nitriding"]},{"id":"knih","k":"#DC2626","cs":"Díly a nástroje","en":"Parts and tools","scs":"šrouby, držáky, katalogy","sen":"screws, holders, catalogs","ik":"<path d=\"M14 4l6 6-3 3-6-6z\"/><path d=\"M11 7L4 14v6h6l7-7\"/>","t":[["sroub","Šrouby a utahovací momenty","Screws and tightening torques",0],["drz","Držáky nástrojů","Tool holders",0]],"vic":["matice, podložky, pera, knihovna a katalogy nástrojů","nuts, washers, keys, tool library and catalogs"]},{"id":"cas","k":"#7C3AED","cs":"Čas a peníze","en":"Time and money","scs":"čas, náklady, kalkulace ceny","sen":"time, cost, price quotes","ik":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","t":[["kal","Kalkulace ceny","Price quote",0],["cas","Čas obrábění","Machining time",0],["nakl","Náklady operace","Operation cost",0]]},{"id":"pok","k":"#0891B2","cs":"Pokročilé","en":"Advanced","scs":"průhyb, chvění, trvanlivost","sen":"deflection, chatter, tool life","ik":"<path d=\"M3 17c3 0 3-10 6-10s3 10 6 10 3-10 6-10\"/>","t":[["opt","Optimalizace posuvu","Feed optimisation",0],["pruhyb","Průhyb nástroje","Tool deflection",0],["krit","Kritická hloubka řezu","Critical depth of cut",0],["trv","Trvanlivost","Tool life",0],["upin","Upínač a moment","Chuck and torque",0]]}];
+let tk=0, tt=0; const tMob=matchMedia('(max-width:560px)'); tMob.addEventListener&&tMob.addEventListener('change',()=>tourObr());
+const tNav=document.getElementById('tourNav'), tImg=document.getElementById('tourImg'), tTit=document.getElementById('tourTit'), tCh=document.getElementById('tourChips');
+function tourObr(){ const k=TOUR[tk], t=k.t[tt], u=`img/t-${t[0]}-${jaz}${tMob.matches?'-m':''}.webp`; tTit.textContent=jaz==='cs'?t[1]:t[2]; tImg.alt=tTit.textContent;
+  if(tImg.getAttribute('src')===u) return; const n=new Image(); n.onload=()=>{ tImg.classList.add('men'); setTimeout(()=>{ tImg.src=u; tImg.classList.remove('men'); },160); }; n.src=u; if(!tImg.getAttribute('src')) tImg.src=u; }
+function tourKresli(){
+  tNav.innerHTML=TOUR.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===tk}" data-tk="${i}" class="${i===tk?'on':''}" style="--k:${k.k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${k.ik}</svg></i><b>${jaz==='cs'?k.cs:k.en}</b><small>${jaz==='cs'?k.scs:k.sen}</small></button>`).join('');
+  const k=TOUR[tk];
+  tCh.innerHTML=k.t.map((t,i)=>`<button type="button" data-tt="${i}" class="${i===tt?'on':''}">${jaz==='cs'?t[1]:t[2]}${t[3]===2?`<em class="n">${jaz==='cs'?'nové':'new'}</em>`:''}${t[3]?`<em>${jaz==='cs'?'zdarma':'free'}</em>`:''}</button>`).join('')+(k.vic?`<span>+ ${jaz==='cs'?k.vic[0]:k.vic[1]}</span>`:'');
+  tourObr();
+}
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-tk]'); if(a){ tk=+a.dataset.tk; tt=0; tourKresli(); return; } const b=e.target.closest('[data-tt]'); if(b){ tt=+b.dataset.tt; tourKresli(); } });
+{ const puv=nastavJaz; nastavJaz=function(l){ puv(l); tourKresli(); }; }
+/* nájezd sekcí */
+H.classList.add('js');
+if('IntersectionObserver' in window){ const io=new IntersectionObserver(z=>z.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{rootMargin:'0px 0px -8% 0px'}); document.querySelectorAll('.rv').forEach(e=>io.observe(e)); } else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 nastavJaz(jaz);
 })();
 </script>
